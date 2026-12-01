@@ -77,3 +77,12 @@ Thumbs.db
 # Operator-owned G2-L1 Stage-2 authorization (never commit).
 /config/g2_l1_reactivity_authorization.toml
 /config/g2_l1_authorization.toml
+
+# Live local control-transport grant (example only is committed)
+nrg_control/grant.local.json
+nrg_control/ledger.json
+
+# Trusted local remote identity and advisor configuration never belong in source.
+/nrg_control/control-identity.local.json
+/config/control-identity.local.json
+/config/advisor.local.json

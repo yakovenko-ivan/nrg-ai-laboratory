@@ -14,7 +14,7 @@ dependencies = []
 "NRG upstream" = "https://github.com/yakovenko-ivan/NRG"
 
 [project.optional-dependencies]
-dev = ["pytest>=8"]
+dev = ["pytest==8.3.5"]
 
 # OPTIONAL independent reference for NRG validation only.  Cantera is NOT a
 # laboratory dependency: it is not required for the generic laboratory, agent
@@ -31,10 +31,11 @@ visualization = [
 nrg-lab = "agent_workspace.lab_bridge:main"
 nrg-lab-config = "nrg_analysis.config_cli:main"
 nrg-lab-doctor = "nrg_analysis.doctor:main"
+nrg-lab-advisor = "nrg_control.advisor_cli:main"
 
 [tool.setuptools.packages.find]
 where = ["."]
-include = ["nrg_analysis*", "agent_workspace*", "campaign_tools*"]
+include = ["nrg_analysis*", "agent_workspace*", "campaign_tools*", "nrg_control*", "nrg_mission*"]
 namespaces = false
 
 [tool.setuptools.package-data]

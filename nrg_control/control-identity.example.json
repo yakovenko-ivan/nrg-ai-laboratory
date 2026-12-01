@@ -1,0 +1,7 @@
+{
+  "schema": "nrg-control-identity/1",
+  "repository": "example-owner/control-fixture",
+  "repository_id": 987654321,
+  "principal_login": "example-owner",
+  "principal_id": 987654322
+}

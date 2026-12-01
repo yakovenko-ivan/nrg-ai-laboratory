@@ -496,3 +496,7 @@ proprietary data.
 - [`validation.md`](validation.md) — recorded acceptance evidence
 - [`release-v0.7.0.md`](release-v0.7.0.md) — portable export/import
 - NRG `INSTALLATION.md` and `TUTORIAL.md` — authoritative Fortran build options
+
+## Permanent two-lane operation
+
+For the proposed post-OC5 local Development/Science/controller layout, optional private advisor channel, explicit identity configuration and deployment gates, use [Operational deployment](operational-deployment.md). The single-checkout instructions above are legacy/bootstrap guidance; do not replace a retained historical workspace or select a Science release merely by following them.

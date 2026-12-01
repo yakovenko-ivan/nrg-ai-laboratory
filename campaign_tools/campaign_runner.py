@@ -46,6 +46,10 @@ from nrg_analysis.quasistationary import (
     load_profile as load_quasistationary_profile,
     profile_file_sha256,
 )
+from nrg_analysis.quasistationary_incremental import (
+    IncrementalQuasistationarityMonitor,
+    MonitorStop as IncrementalMonitorStop,
+)
 
 
 NUMBER_RE = re.compile(r"[-+]?(?:(?:\d+\.\d*)|(?:\.\d+)|(?:\d+))(?:[EeDd][-+]?\d+)?")
@@ -228,6 +232,7 @@ class CampaignRunner:
         runner_job_id: str | None = None,
         termination_profile_name: str | None = None,
         control_file: Path | None = None,
+        physical_monitor_mode: str = "legacy",
     ):
         self.manifest_path = manifest.resolve()
         composite_sidecar = self.manifest_path.parent / "composite_manifest.json"
@@ -334,6 +339,13 @@ class CampaignRunner:
         self.termination_profile_name = (
             str(termination_profile_name).strip() if termination_profile_name else None
         )
+        self.physical_monitor_mode = str(physical_monitor_mode).strip().lower()
+        if self.physical_monitor_mode not in {"legacy", "incremental"}:
+            raise ValueError("physical_monitor_mode must be 'legacy' or 'incremental'")
+        if self.physical_monitor_mode == "incremental" and self.termination_profile_name != (
+            "0d_cv_post_ignition_quasistationary_v2_horizon"
+        ):
+            raise ValueError("incremental monitor is currently qualified only for G2-L2/F v2_horizon")
         self.termination_profile: QuasistationaryProfile | None = None
         self.termination_profile_sha256: str | None = None
         if self.termination_profile_name:
@@ -1113,6 +1125,8 @@ class CampaignRunner:
                 ),
             },
             "termination_profile": self.termination_profile_name,
+            "physical_monitor_mode": self.physical_monitor_mode,
+            "physical_monitor_failure": None,
             "termination_profile_registry": (
                 str(self.laboratory.termination_profiles)
                 if self.termination_profile_name else None
@@ -1154,6 +1168,21 @@ class CampaignRunner:
             self.full_summary()
             return
 
+        incremental_reader: IncrementalQuasistationarityMonitor | None = None
+        if self.physical_monitor_mode == "incremental":
+            try:
+                assert self.termination_profile is not None
+                incremental_reader = IncrementalQuasistationarityMonitor(
+                    case_path, self.termination_profile
+                )
+            except (IncrementalMonitorStop, ValueError, OSError) as exc:
+                message = f"Incremental physical-monitor preflight failed: {exc}"
+                self.failed_preflight(row, case_path, "physical_monitor_config", message)
+                self.campaign_halt_requested = True
+                self.log(f"MONITOR PREFLIGHT STOP {case_id}: {message}")
+                self.full_summary()
+                return
+
         try:
             process, stdout_handle, stderr_handle = self.start_process(case_path, stdout_log, stderr_log)
             status["process_pid"] = process.pid
@@ -1176,6 +1205,8 @@ class CampaignRunner:
         force_kill_used = False
         physical_result: dict[str, Any] | None = None
         physical_triggered = False
+        monitor_failure: str | None = None
+        final_incremental_snapshot = None
         last_physical_check_wall = -math.inf
         operator_stop_action: str | None = None
         operator_stop_request: dict[str, Any] | None = None
@@ -1185,6 +1216,10 @@ class CampaignRunner:
         try:
             while process.poll() is None:
                 time.sleep(max(0.05, self.poll_seconds))
+                # Child can exit during the sleep. Its final history belongs
+                # to post-exit reconciliation, never an online STOP verdict.
+                if process.poll() is not None:
+                    break
                 elapsed = time.monotonic() - started_wall
 
                 control = self.read_operator_control()
@@ -1300,24 +1335,46 @@ class CampaignRunner:
                 ):
                     last_physical_check_wall = elapsed
                     try:
-                        qs = evaluate_quasistationary_case(
-                            case_path, self.termination_profile
-                        )
-                        physical_result = qs.to_dict()
-                        write_json(case_path / "quasistationary_status.json", {
-                            "observed_at": now_text(),
-                            "profile_registry": str(self.laboratory.termination_profiles),
-                            "profile_registry_sha256": self.termination_profile_sha256,
-                            **physical_result,
-                        })
-                        if self.monitor_log_each_read:
-                            self.log(
-                                f"    {case_id}: physical={qs.status}; "
-                                f"t_sim={qs.history_end_time_s}; "
-                                f"rel_dT={qs.relative_temperature_span}; "
-                                f"max_dY={qs.max_species_mass_fraction_span}"
+                        if incremental_reader is not None:
+                            snapshot = incremental_reader.poll()
+                            qs = snapshot.result
+                            if not snapshot.caught_up:
+                                # Do not evaluate partially consumed input. A subsequent
+                                # poll may catch up; a later monitor fault halts the campaign.
+                                write_json(case_path / "quasistationary_status.json", {
+                                    "observed_at": now_text(),
+                                    "profile_registry": str(self.laboratory.termination_profiles),
+                                    "profile_registry_sha256": self.termination_profile_sha256,
+                                    "status": "not_caught_up",
+                                    "reached": False,
+                                    "backlog_bytes": snapshot.backlog_bytes,
+                                    "pending_partial_line": snapshot.pending_partial_line,
+                                    "history_rows": snapshot.total_numeric_rows,
+                                })
+                        else:
+                            qs = evaluate_quasistationary_case(
+                                case_path, self.termination_profile
                             )
-                        if qs.reached:
+                        if qs is not None:
+                            physical_result = qs.to_dict()
+                            write_json(case_path / "quasistationary_status.json", {
+                                "observed_at": now_text(),
+                                "profile_registry": str(self.laboratory.termination_profiles),
+                                "profile_registry_sha256": self.termination_profile_sha256,
+                                **physical_result,
+                            })
+                            if self.monitor_log_each_read:
+                                self.log(
+                                    f"    {case_id}: physical={qs.status}; "
+                                    f"t_sim={qs.history_end_time_s}; "
+                                    f"rel_dT={qs.relative_temperature_span}; "
+                                    f"max_dY={qs.max_species_mass_fraction_span}"
+                                )
+                        if qs is not None and qs.reached:
+                            # Child may have finalized while we parsed the tail.
+                            # Do not relabel a finished run as an online stop.
+                            if incremental_reader is not None and process.poll() is not None:
+                                break
                             physical_triggered = True
                             triggered_time_s = qs.history_end_time_s
                             self.log(
@@ -1342,7 +1399,44 @@ class CampaignRunner:
                                 details,
                             )
                             break
+                    except IncrementalMonitorStop as exc:
+                        # Scientific monitor integrity failure is never transient.
+                        # Request graceful finalization, preserve the first fault,
+                        # mark failed even if NRG exits with a successful rc,
+                        # and prohibit launching subsequent cases.
+                        monitor_failure = f"{type(exc).__name__}: {exc}"
+                        self.campaign_halt_requested = True
+                        self.log(f"    PHYSICAL MONITOR STOP {case_id}: {monitor_failure}")
+                        graceful_requested = True
+                        try:
+                            graceful_completed, force_kill_used = self.request_graceful_stop(
+                                process, case_path, "physical_monitor_failure",
+                                [f"case_id={case_id}", f"error={monitor_failure}"],
+                            )
+                        except Exception as stop_exc:
+                            # Bounded emergency fallback; never leave an unmanaged child.
+                            self.force_kill_tree(process)
+                            force_kill_used = True
+                            self.log(f"    PHYSICAL MONITOR STOP REQUEST ERROR {case_id}: {stop_exc}")
+                        break
                     except (FileNotFoundError, ValueError, OSError) as exc:
+                        if incremental_reader is not None:
+                            # Only the legacy whole-history parser may tolerate
+                            # transient snapshot parse errors. Incremental faults STOP.
+                            monitor_failure = f"{type(exc).__name__}: {exc}"
+                            self.campaign_halt_requested = True
+                            self.log(f"    PHYSICAL MONITOR IO STOP {case_id}: {monitor_failure}")
+                            graceful_requested = True
+                            try:
+                                graceful_completed, force_kill_used = self.request_graceful_stop(
+                                    process, case_path, "physical_monitor_failure",
+                                    [f"case_id={case_id}", f"error={monitor_failure}"],
+                                )
+                            except Exception as stop_exc:
+                                self.force_kill_tree(process)
+                                force_kill_used = True
+                                self.log(f"    PHYSICAL MONITOR STOP REQUEST ERROR {case_id}: {stop_exc}")
+                            break
                         # While NRG is appending a file, a partial last line can
                         # transiently make the full-history parser reject the
                         # snapshot. Retry on the next physical-monitor interval.
@@ -1442,6 +1536,34 @@ class CampaignRunner:
             stdout_handle.close()
             stderr_handle.close()
 
+        # The online loop may never poll a fast NRG case, or may stop with
+        # additional output still buffered. Validate the complete final file
+        # after process exit, using a bounded incremental catch-up only.
+        # A post-exit quasistationary result is diagnostic, not an online STOP.
+        if monitor_failure is None and incremental_reader is not None:
+            try:
+                final_incremental_snapshot = incremental_reader.reconcile_after_exit()
+                final_qs = final_incremental_snapshot.result
+                assert final_qs is not None
+                if not physical_triggered:
+                    physical_result = final_qs.to_dict()
+                    write_json(case_path / "quasistationary_status.json", {
+                        "observed_at": now_text(),
+                        "observation_phase": "post_exit_integrity_reconciliation",
+                        "profile_registry": str(self.laboratory.termination_profiles),
+                        "profile_registry_sha256": self.termination_profile_sha256,
+                        **physical_result,
+                    })
+                self.log(
+                    f"    FINAL HISTORY VERIFIED {case_id}: "
+                    f"rows={final_incremental_snapshot.total_numeric_rows}; "
+                    f"t_sim={final_qs.history_end_time_s}"
+                )
+            except (IncrementalMonitorStop, ValueError, OSError) as exc:
+                monitor_failure = f"final history: {type(exc).__name__}: {exc}"
+                self.campaign_halt_requested = True
+                self.log(f"    FINAL HISTORY STOP {case_id}: {monitor_failure}")
+
         end_text = now_text()
         duration = int(round(time.monotonic() - started_wall))
         core_status = self.nrg_run_control_status(case_path)
@@ -1450,7 +1572,13 @@ class CampaignRunner:
         nrg_final_time = core_status.get("final_simulation_time_s") if core_status else None
         nrg_elapsed_wall = core_status.get("elapsed_wall_time_s") if core_status else None
 
-        if physical_triggered and self.termination_profile is not None:
+        if monitor_failure is not None:
+            run_status = "failed"
+            condition = "physical_monitor_failure"
+            message = f"Incremental physical monitor failed: {monitor_failure}"
+            (case_path / "run_failed.done").write_text(message + "\n", encoding="utf-8")
+            self.log(f"MONITOR FAILED {case_id}: {message}; campaign halted")
+        elif physical_triggered and self.termination_profile is not None:
             run_status = "condition_met"
             condition = self.termination_profile.name
             message = "Post-ignition quasistationary product-state condition met."
@@ -1628,6 +1756,34 @@ class CampaignRunner:
             self.log(f"EXTERNAL STOP {case_id}; exit code {exit_code}")
         elif (
             self.termination_profile is not None
+            and self.termination_profile.name
+            == "0d_cv_post_ignition_quasistationary_v2_horizon"
+            and exit_code in self.success_exit_codes
+            and nrg_reason == "final_simulation_time"
+            and nrg_restart is False
+            and nrg_final_time is not None
+        ):
+            # Execution has reached its physical-time cap; the product criterion
+            # was NOT confirmed by the online profile. "finished" is a terminal
+            # operational state already excluded from ordinary reruns. Never
+            # report a product state or physical_condition_met=true here.
+            run_status = "finished"
+            condition = "physical_time_horizon"
+            message = (
+                "NRG reached its configured physical-time horizon without "
+                "online confirmation of a quasistationary product state."
+            )
+            (case_path / "run_finished.done").write_text(
+                f"{message}\nSimulation time [s]: {nrg_final_time}; "
+                f"exit code: {exit_code}.\n",
+                encoding="utf-8",
+            )
+            self.log(
+                f"PHYSICAL HORIZON {case_id}; t_sim={nrg_final_time:.8g} s; "
+                "product_state=unverified"
+            )
+        elif (
+            self.termination_profile is not None
             and exit_code in self.success_exit_codes
         ):
             run_status = "condition_not_met"
@@ -1696,6 +1852,16 @@ class CampaignRunner:
                 "nrg_restart_required": nrg_restart,
                 "nrg_final_simulation_time_s": nrg_final_time,
                 "nrg_elapsed_wall_time_s": nrg_elapsed_wall,
+                "physical_monitor_mode": self.physical_monitor_mode,
+                "physical_monitor_failure": monitor_failure,
+                "physical_monitor_final_history_rows": (
+                    final_incremental_snapshot.total_numeric_rows
+                    if final_incremental_snapshot is not None else None
+                ),
+                "physical_monitor_final_history_verified": (
+                    final_incremental_snapshot is not None
+                    if incremental_reader is not None else None
+                ),
                 "physical_condition_met": (
                     physical_triggered if self.termination_profile is not None else None
                 ),
@@ -1832,6 +1998,7 @@ class CampaignRunner:
         self.log(f"Enabled monitor rules: {len(self.enabled_rules)}")
         self.log(f"NRG run-control status file: {self.run_control_status_file}")
         if self.termination_profile is not None:
+            self.log(f"Physical monitor mode: {self.physical_monitor_mode}")
             self.log(
                 f"Trusted physical termination profile: {self.termination_profile.name}; "
                 f"registry={self.laboratory.termination_profiles}; "
@@ -1853,7 +2020,7 @@ class CampaignRunner:
                 break
         self.full_summary()
         if self.campaign_halt_requested:
-            self.log("=== Laboratory-aware NRG campaign run v10 halted after unverified timeout ===")
+            self.log("=== Laboratory-aware NRG campaign run v10 halted by safety STOP ===")
         elif self.campaign_restart_required:
             self.log("=== Laboratory-aware NRG campaign run v10 stopped with restart required ===")
         elif self.campaign_pause_requested:
@@ -1913,6 +2080,12 @@ def build_parser() -> argparse.ArgumentParser:
         ),
     )
     parser.add_argument(
+        "--physical-monitor-mode",
+        choices=("legacy", "incremental"),
+        default="legacy",
+        help="opt-in incremental physical monitoring; default preserves legacy behavior",
+    )
+    parser.add_argument(
         "--control-file",
         type=Path,
         default=None,
@@ -1958,6 +2131,7 @@ def main() -> int:
                 runner_job_id=(job_file.stem if job_file is not None else args.rerun_job_id),
                 termination_profile_name=args.termination_profile,
                 control_file=(args.control_file.expanduser().resolve() if args.control_file else None),
+                physical_monitor_mode=args.physical_monitor_mode,
             )
             rc = runner.run()
             runner_lock.update(

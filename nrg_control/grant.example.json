@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "attempt_id": "bridge-commissioning-v2.3",
+  "expires_at": 1795524000.0,
+  "control_repo": "git@github.com:example-owner/control-fixture.git",
+  "control_branch": "main",
+  "max_total_jobs": 1,
+  "model": "ollama/deepseek-v4.1-flash:cloud",
+  "rpc_thinking": "low",
+  "authorized_submitters": ["chatgpt-operator"],
+  "allowed_operations": ["bridge_probe"],
+  "pinned_args": {
+    "bridge_probe": {
+      "challenge": "<installed challenge>",
+      "candidate_commit": "<40-char candidate commit>"
+    }
+  },
+  "max_job_age_seconds": 900,
+  "max_report_bytes": 4096,
+  "worker_deadline_seconds": 300
+}

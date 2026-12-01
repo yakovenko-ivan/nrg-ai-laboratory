@@ -167,3 +167,12 @@ For end-to-end manual and Pi/agentic workflows, see
 [`docs/user-guide.md`](docs/user-guide.md).
 
 See `docs/validation.md`, `docs/release-v0.7.0.md`, and `docs/repository-creation-checklist.md`.
+
+## Two-workspace integration (A1.3b)
+
+Development and Science are separately addressable through a lead-owned
+workspace registry, lane-scoped grants, derived receipt namespaces, a
+fail-closed scientific admission fixture and an approved science release
+adoption boundary. This is an engineering integration candidate: it does not
+install a live grant, promote a release, launch production science or qualify
+G. See [`docs/two-lane-integration.md`](docs/two-lane-integration.md).

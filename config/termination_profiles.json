@@ -80,6 +80,32 @@
         "max_species_mass_fraction_span": 1e-06,
         "max_sumY_error": 1e-08
       }
+    },
+    "0d_cv_post_ignition_quasistationary_v2_horizon": {
+      "description": "Versioned H2-air post-ignition quasistationarity profile for either wall_time or either mode; with either, the NRG final simulation time is an independent upper physical horizon and reaching it is not product-state success.",
+      "history_file": "reactor_history.dat",
+      "check_wall_interval_s": 1.0,
+      "required_run_control_modes": [
+        "wall_time",
+        "either"
+      ],
+      "activation": {
+        "mode": "any",
+        "minimum_temperature_rise_K": 200.0,
+        "fuel_species": "H2",
+        "minimum_fuel_consumed_fraction": 0.05
+      },
+      "window": {
+        "duration_s": 0.0001,
+        "min_points": 50
+      },
+      "tolerances": {
+        "relative_temperature_span": 1e-05,
+        "relative_pressure_span": 1e-05,
+        "relative_density_span": 1e-08,
+        "max_species_mass_fraction_span": 1e-06,
+        "max_sumY_error": 1e-08
+      }
     }
   }
 }
