@@ -10,15 +10,27 @@ This repository supplies the Pi-facing laboratory tools, deterministic campaign
 orchestration, trusted execution/provenance logic, reusable Python analysis, and
 scientific-study workflow needed to conduct CFD/combustion research with NRG.
 
-Current portable-repository release: **v0.7.0**.
+Package version: **v0.7.0** (unchanged). Current documented source baseline: **D2B portable consolidation**. Public source publication and independent inert Science/Development staging are accepted; general permanent activation, native mission authority, advisor/remote dispatch and historical cleanup are not implied.
 
-## Scientific-first project contract (2026-10-16)
+## Start here — current architecture and use
+
+- [Architecture and operational boundaries](docs/architecture.md)
+- [Capabilities and qualification history](docs/capabilities.md)
+- [Getting started: first Pi session](docs/getting-started.md)
+- [Workflow tutorial and examples](docs/workflows.md)
+- [Documentation map and historical references](docs/documentation-map.md)
+- [50 ordinary Pi tool declarations](docs/tool-reference.md)
+- [Conventional user guide](docs/user-guide.md) (earlier campaign interface reference; current scope takes precedence)
+
+The D2B source profile was accepted with 1063 passed and 3 expected optional skips; this is not a new tag or a production CFD readiness claim. Read `AGENTS.md` and the current capability status before choosing any operation.
+
+## Scientific-first project contract
 
 This laboratory prioritizes **concrete scientific tasks and researcher productivity**, not infrastructure for its own sake. The three intended product modes are: **Mode 1**, agent-managed scientific campaigns from interface and build through execution, reference validation and reporting; **Mode 2**, reviewed NRG computing-core candidates tested through automated numerical campaigns; and **Mode 3**, laboratory infrastructure development primarily inside an operator-controlled Xubuntu VirtualBox VM. Mode 1/2 portability to Windows 11/WSL2 is a key requirement.
 
-**Roadmap is not current capability:** the published v0.7.0 laboratory already provides 0D/1D campaign/analysis tools, but does not yet authorize ordinary Pi agents to modify/build NRG source or autonomously develop the computing core. Existing [AGENTS.md](AGENTS.md) permissions remain in force. The first end-to-end target is **TP/HP equilibrium validation against thermochemistry-matched Cantera**.
+**Roadmap is not current capability:** the published v0.7.0 laboratory already provides 0D/1D campaign/analysis tools, but does not yet authorize ordinary Pi agents to modify/build NRG source or autonomously develop the computing core. Existing [AGENTS.md](AGENTS.md) permissions remain in force. The original equilibrium milestone belongs to the historical roadmap. The present priorities are documentation, custody and minimal evidence-driven operational integration; no new native experiment is authorized by this page.
 
-Read [three modes](docs/scientific-modes.md), [implementation roadmap](docs/scientific-roadmap.md), [first equilibrium mission](docs/mode1-equilibrium-pilot.md), and [installation](docs/installation.md).
+Read [three modes](docs/scientific-modes.md), [historical implementation roadmap](docs/scientific-roadmap.md), [historical equilibrium mission](docs/mode1-equilibrium-pilot.md), and [installation](docs/installation.md).
 
 ## Architecture
 
@@ -79,7 +91,7 @@ machine-local configuration and acceptance checks — see
 
 ## Bootstrap
 
-From a fresh clone:
+For a fresh ordinary installation only, after dependency/network approval (not a reinstallation of verified D2B lanes):
 
 ```bash
 python3 scripts/bootstrap.py --dev
@@ -173,6 +185,6 @@ See `docs/validation.md`, `docs/release-v0.7.0.md`, and `docs/repository-creatio
 Development and Science are separately addressable through a lead-owned
 workspace registry, lane-scoped grants, derived receipt namespaces, a
 fail-closed scientific admission fixture and an approved science release
-adoption boundary. This is an engineering integration candidate: it does not
+adoption boundary. The mechanisms were subsequently commissioned within bounded fixtures and independently staged in D2B. This description does not
 install a live grant, promote a release, launch production science or qualify
 G. See [`docs/two-lane-integration.md`](docs/two-lane-integration.md).

@@ -1,5 +1,7 @@
 # Windows 11 / WSL2 deployment and validation
 
+> **Scoped reference.** Retained design, procedure or release history; historical status and command examples do not qualify a current environment or authorize execution. See [documentation map](documentation-map.md) and [current capability status](capabilities.md).
+
 This guide is the reproducible **control-plane + execution-plane** installation
 procedure for one WSL2 Ubuntu instance: the external NRG CFD package and this
 laboratory, side by side, with machine-level and (separately authorized)

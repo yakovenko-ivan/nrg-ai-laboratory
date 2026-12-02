@@ -1,6 +1,8 @@
 # Installation and bootstrap
 
-NRG AI Laboratory Assistant v0.6 is deployed from a **Git checkout**.  It is an
+> **Scope:** historical ordinary-install procedure. Do not rerun bootstrap or dependency installation on verified D2B staged lanes. The staged deployment uses pinned offline provisioning; see [architecture](architecture.md) and [operational deployment](operational-deployment.md).
+
+The ordinary installation of NRG AI Laboratory Assistant uses a **Git checkout**. Package version at the D2B baseline is 0.7.0; this is not the pinned offline staging procedure.  It is an
 agentic research supplement to the external NRG CFD package; it does not ship or
 build NRG itself.
 
@@ -59,7 +61,7 @@ and must not use PEP-517 build isolation:
 python3 scripts/bootstrap.py --offline
 ```
 
-The bootstrap is safe to rerun.  Existing `.venv/` and
+For a conventional installation, bootstrap preserves existing local configuration; rerunning it may still change dependencies. Do not rerun it in a pinned environment without explicit review.  Existing `.venv/` and
 `config/laboratory.local.toml` are preserved.
 
 ## Configure NRG

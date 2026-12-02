@@ -1,5 +1,7 @@
 # NRG AI Laboratory — scientific mission and three operating modes
 
+> **Scoped reference.** Retained design, procedure or release history; historical status and command examples do not qualify a current environment or authorize execution. See [documentation map](documentation-map.md) and [current capability status](capabilities.md).
+
 **Project direction (2026-10-16).** The product is evaluated by scientific results, numerical improvements, reproducibility and researcher time saved. The three modes below describe the intended product, **not** a claim that all its functionality already exists. Consult `AGENTS.md` for current ordinary-agent permissions.
 
 ## Mode 1 — Scientific campaign assistant

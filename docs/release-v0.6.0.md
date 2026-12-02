@@ -1,5 +1,7 @@
 # NRG AI Laboratory Assistant v0.6.0
 
+> **Scoped reference.** Retained design, procedure or release history; historical status and command examples do not qualify a current environment or authorize execution. See [documentation map](documentation-map.md) and [current capability status](capabilities.md).
+
 ## Purpose
 
 v0.6.0 converts the previously machine-specific NRG AI Laboratory installation

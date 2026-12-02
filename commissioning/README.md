@@ -1,5 +1,7 @@
 # Retained commissioning adapters — not operational entrypoints
 
+> **D2B status:** these retained sources are quarantined historical adapters, not the normal registry. Portable source publication is accepted, permanent activation is not. See [architecture](../docs/architecture.md) and [capabilities](../docs/capabilities.md). Do not repeat synthetic commissioning merely to demonstrate autonomy.
+
 The OC5 fixture tools and A1.3 native-mission wrapper are preserved here for review and historical qualification. They are intentionally outside Pi's ordinary project extension-discovery directory. Use the exact retained commissioning bundles and launchers for historical reproduction. Do not load these adapters into an ordinary Science or Development session. The native wrapper currently invokes system `python3`, and the OC5 adapters require pinned historical configuration and evidence. A reviewed general-purpose venv-bound adapter and explicit local authority are required before operational activation.
 
 The D1 review branch consolidates source, not a production release. The original qualification receipts and Git history remain in separate private custody. The size-matched synthetic interface regression preserves the boundary test without publishing actual model-generated text. Private transport identity/configuration, historical fixture dependencies, native admission and optional adviser checkpoint integration require explicit review before publication/deployment. No permission is granted by this document.

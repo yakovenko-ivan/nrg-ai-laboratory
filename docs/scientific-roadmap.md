@@ -1,5 +1,7 @@
 # Scientific-first implementation roadmap
 
+> **Historical snapshot (2026-10-16).** The status table and priorities below describe the October baseline, not the current backlog or authorization. See [capabilities](capabilities.md), [architecture](architecture.md) and [documentation map](documentation-map.md) for the current D2B status. The historical design and original status statements are retained deliberately.
+
 **Baseline inspected 2026-10-16.** This document distinguishes present source-code functionality from aspirations and unverified end-to-end operation. It does not declare a new release or a completed campaign.
 
 ## Present repository (published v0.7.0)

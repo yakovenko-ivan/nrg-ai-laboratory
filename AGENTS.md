@@ -1,5 +1,12 @@
 # NRG Laboratory Agent Instructions
 
+> Instruction navigation: [documentation map](docs/documentation-map.md) and [getting started](docs/getting-started.md) identify current guides and historical references. Load task-specific skills as relevant. The historical roadmap links below retain their original context. This index does not replace or relax any instruction in this file.
+
+## Current documentation and authority
+
+Read [architecture](docs/architecture.md), [capabilities](docs/capabilities.md) and [workflow examples](docs/workflows.md) for the D2B baseline. These are informational, do not change any effective permission, and do not activate staged Science/Development lanes. Source presence, historical fixture acceptance and reviewed candidates are not live authorization. Use the existing qualified mechanism first; do not load quarantined adapters or create a new wrapper merely to work around an authority refusal. Any trusted-source or policy change still requires separate explicit review and approval.
+
+
 ## Scientific-first development context (2026-10-16)
 
 The [three modes](docs/scientific-modes.md), [capability roadmap](docs/scientific-roadmap.md), and [first equilibrium mission](docs/mode1-equilibrium-pilot.md) describe the intended scientific-first product. They are **not** permission expansions. All restrictions below remain binding on ordinary Pi sessions: no unauthorized NRG source modification or compilation, trusted laboratory source edits, or arbitrary shell execution. Mode 1 interface-building and Mode 2 computing-core development require a separately approved implementation and authorization. Any infrastructure change must name a blocked scientific action, smallest remedy, new operational capability, and runnable acceptance test. Do not claim an equilibrium/Cantera verification or clean-machine installation was performed without actual evidence.

@@ -1,5 +1,7 @@
 # Repository creation checklist
 
+> **Scoped reference.** Retained design, procedure or release history; historical status and command examples do not qualify a current environment or authorize execution. See [documentation map](documentation-map.md) and [current capability status](capabilities.md).
+
 The v0.6.0 source tree is technically prepared for repository creation.  The
 steps below are intentionally separate from the portability implementation so
 that repository-hosting choices remain explicit owner decisions.

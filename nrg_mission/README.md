@@ -1,5 +1,7 @@
 # NRG mission supervisor (A1.3) — scope, guarantees and limitations
 
+> **D2B status:** these are engineering/fixture test claims, not production admission. The historical native Pi extension remains quarantined, G remains HOLD and the exact-timestamp reference route is not qualified. The process-group design is not strict descendant containment. See [current capability status](../docs/capabilities.md).
+
 One application-neutral supervisor (`nrg_mission`) with bounded operation
 adapters: NRG prepare/run/validate and a bounded reference/analysis
 worker (initially Cantera). It is **not** another G runner and contains no

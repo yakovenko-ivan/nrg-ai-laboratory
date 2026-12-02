@@ -1,5 +1,7 @@
 # NRG AI Laboratory — E0 Mode 3 minimum implementation brief
 
+> **Scoped reference.** Retained design, procedure or release history; historical status and command examples do not qualify a current environment or authorize execution. See [documentation map](documentation-map.md) and [current capability status](capabilities.md).
+
 **Prepared:** 2026-10-18  
 **Status:** proposed, **not authorized for implementation**.  
 **Purpose:** enable an agent-operated, fresh KEROMNES NRG–Cantera validation with the existing V3 interface and archived validation harness. The manual six-mechanism suite is historical evidence, not an agentic execution.

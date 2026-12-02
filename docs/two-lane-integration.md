@@ -1,5 +1,7 @@
 # A1.3b — two-workspace integration (LAB engineering candidate)
 
+> **Scoped reference.** Retained design, procedure or release history; historical status and command examples do not qualify a current environment or authorize execution. See [documentation map](documentation-map.md) and [current capability status](capabilities.md).
+
 **Status:** engineering candidate for independent review. No live grant was
 installed, no source was pushed, no release was promoted and no scientific
 campaign was launched. G remains **HOLD** (B1/B2/B3/B6/B7). Same-user

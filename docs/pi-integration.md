@@ -1,4 +1,8 @@
-# Pi integration contract — v0.6
+# Pi integration contract — ordinary extension
+
+For the demonstrated no-tool evidence session, see [getting started](getting-started.md#1-read-only-evidence-session). The ordinary extension is a different profile.
+
+> **Scope:** conventional extension contract; source presence does not establish current Pi registration. See [current architecture](architecture.md) and [tool reference](tool-reference.md). For permanent activation bind the actual lane venv and policy explicitly; do not rely on interpreter fallback or load quarantined adapters.
 
 The NRG AI Laboratory Assistant uses a project-local Pi extension and project
 skills while delegating laboratory state changes to trusted `nrg_*` tools.
@@ -66,7 +70,7 @@ A current pilot marker becomes stale when `analyze.py`, `analysis_config.toml`,
 or the source campaign `cases.csv` changes.  Pilot outputs are development
 products and are not campaign-wide scientific evidence.
 
-## First validation after cloning
+## Fresh ordinary installation only (not staged lanes)
 
 ```bash
 python3 scripts/bootstrap.py --dev --init-local-config

@@ -1,5 +1,7 @@
 # A1 1D spatial qualification plan (A1.5 preparation — planning only)
 
+> **Scoped reference.** Retained design, procedure or release history; historical status and command examples do not qualify a current environment or authorize execution. See [documentation map](documentation-map.md) and [current capability status](capabilities.md).
+
 **Status: PLAN, not authorization. No 1D production launch is permitted
 on the A1 engineering grant alone.** This document prepares the 1D
 adapter/qualification route required by the A1.3 mission supervisor, so

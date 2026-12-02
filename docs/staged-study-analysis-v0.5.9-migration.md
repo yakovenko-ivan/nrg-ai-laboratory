@@ -1,5 +1,7 @@
 # v0.5.9 Staged Study Analysis — Integrated Migration Notes
 
+> **Scoped reference.** Retained design, procedure or release history; historical status and command examples do not qualify a current environment or authorize execution. See [documentation map](documentation-map.md) and [current capability status](capabilities.md).
+
 > **Integration status:** this patch is already incorporated into NRG AI Laboratory v0.6.0.
 > Do not apply the original v0.5.9 overlay on top of v0.6.0; these notes document
 > the analysis behavior and migration semantics that were carried forward.

@@ -1,5 +1,7 @@
 # nrg_control — private GitHub / Pi RPC control transport (A1.2)
 
+> **Current scope:** the A1.2 text below records the legacy transport contract; D2B also contains authenticated Science/Development, lane registry, release store, local OC5 continuation and optional advisor libraries. See [architecture](../docs/architecture.md) and [capabilities](../docs/capabilities.md). No service is activated by these source files; process groups are cooperative and escaped descendants remain unqualified. Legacy submitter metadata is not authenticated principal proof.
+
 Bounded private-GitHub-to-Pi communication for the NRG AI Laboratory.
 This module implements the A1.2 contract: the smallest private GitHub
 transport plus a local persistent Pi RPC worker.
@@ -40,7 +42,7 @@ fields only. The transport never fetches or executes remote scripts.
 `PiRpcWorker` drives `pi --mode rpc --no-session` as an owned child
 process: strict JSONL framing, correlated responses, `agent_settled`
 completion, `get_last_assistant_text` retrieval, and a hard wall-clock
-deadline that kills the entire Pi process group (no detached children).
+deadline targeting the owned Pi process group (escaped descendants are not contained).
 Tool allowlists are fixed per operation by the registry (`read, grep,
 find, ls` only — every operation is read-only).
 

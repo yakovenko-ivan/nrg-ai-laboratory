@@ -1,5 +1,7 @@
 # Mode 1 E0 acceptance mission — NRG equilibrium versus Cantera
 
+> **Historical E0 proposal.** The status statement below refers to the original proposal, not current project status. Do not replay this mission on that basis. Consult [capabilities](capabilities.md) and exact accepted scientific records for any later E0 qualification; this historical document is not a fresh acceptance record.
+
 **Status:** proposed first scientific acceptance test, **not yet executed or validated**.
 
 ## Purpose

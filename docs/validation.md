@@ -1,5 +1,7 @@
 # Validation — v0.6.0 release candidate
 
+> **Historical validation record:** the numbers below concern v0.6.0 and earlier workflows. The later exact D2B portable source was accepted with 1063 passed and 3 expected optional skips; see [qualification history](capabilities.md). Native/live/historical profiles require separate authority.
+
 The v0.6 portability work was validated in two layers: automated repository
 regression tests and a real clean-install/real-NRG acceptance campaign driven
 through the Pi agent.

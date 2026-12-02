@@ -1,5 +1,9 @@
 # NRG AI Laboratory User Guide
 
+> **How to use this guide now.** This is the detailed conventional command reference. Start with [getting started](getting-started.md) and the [worked campaign tutorials](worked-campaigns.md). Installation examples apply only to a separately approved ordinary environment. Historical release-specific instructions are not permission to rebuild or activate staged lanes. The current [capability matrix](capabilities.md) governs status.
+
+> **Current scope:** this v0.7.0 guide remains the conventional campaign/analysis interface reference. D2B later consolidated autonomy source and staged independent inert lanes. Its new operational status is in [architecture](architecture.md), [capabilities](capabilities.md) and [workflow tutorial](workflows.md). Commands below require a qualified ordinary configured environment and live approval; do not use them to activate or bypass staged-lane policy.
+
 **Status:** v0.7.0  
 **Audience:** researchers using NRG AI Laboratory manually from the command line or agentically through Pi  
 **Scope:** operational and scientific workflow for campaign design, execution, pause/resume, provenance, portable execution, and staged analysis

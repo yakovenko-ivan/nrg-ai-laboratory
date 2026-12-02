@@ -1,5 +1,7 @@
 # Release v0.7.0
 
+> **Scoped reference.** Retained design, procedure or release history; historical status and command examples do not qualify a current environment or authorize execution. See [documentation map](documentation-map.md) and [current capability status](capabilities.md).
+
 NRG AI Laboratory v0.7.0 extends the laboratory from a locally controlled
 campaign system into a portable execution and restart-aware research workflow.
 

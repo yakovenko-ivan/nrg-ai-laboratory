@@ -1,5 +1,7 @@
 # NRG Pi Skills
 
+> **Scoped reference.** Retained design, procedure or release history; historical status and command examples do not qualify a current environment or authorize execution. See [documentation map](documentation-map.md) and [current capability status](capabilities.md).
+
 Project skills encode reusable procedural and scientific know-how. They do not replace `AGENTS.md` or trusted `nrg_*` tool validation.
 
 Current project skills:

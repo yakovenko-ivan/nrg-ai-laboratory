@@ -1,5 +1,7 @@
 # Validation Record — v0.5.9 Staged Study Analysis
 
+> **Scoped reference.** Retained design, procedure or release history; historical status and command examples do not qualify a current environment or authorize execution. See [documentation map](documentation-map.md) and [current capability status](capabilities.md).
+
 > Historical focused validation for the v0.5.9 patch.  The functionality is now
 > integrated into v0.6.0 and is also covered by the complete v0.6 regression suite
 > and merge-validation checks documented in `validation.md`.
