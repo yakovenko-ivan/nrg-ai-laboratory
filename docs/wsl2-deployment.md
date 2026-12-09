@@ -1,5 +1,7 @@
 # Windows 11 / WSL2 deployment and validation
 
+**December build candidate:** use [operator provisioning](operator-provisioning.md) for the demonstrated installed CVODE/CGNS/HDF5 configuration and [release workflow](development-release-workflow.md) for independent Science reproduction. The older manual builds and historical numerical acceptance below retain their original scope.
+
 > **Scoped reference.** Retained design, procedure or release history; historical status and command examples do not qualify a current environment or authorize execution. See [documentation map](documentation-map.md) and [current capability status](capabilities.md).
 
 This guide is the reproducible **control-plane + execution-plane** installation
@@ -18,8 +20,10 @@ agent permission.
 
 - Every shell block below is an **operator-controlled Ubuntu shell**, not Pi's
   restricted read-only inspection shell.
-- Building NRG is an operator action in the external NRG project. The laboratory
-  repository never vendors, builds or modifies NRG.
+- The manual NRG builds below are retained historical operator procedures. The
+  [operator provisioning guide](operator-provisioning.md) documents the newer
+  installed-dependency route; the reviewed Pi tools can request confirmed NRG
+  builds without vending or modifying the NRG source.
 - Step 8 (scientific acceptance) requires a **separate explicit authorization**.
   Nothing in this guide authorizes unattended CFD execution.
 - `AGENTS.md` remains authoritative for what an agent may do. Existing campaigns,
@@ -168,7 +172,7 @@ source .venv/bin/activate
 `scripts/bootstrap.py` creates `.venv/`, installs this checkout in editable
 mode, optionally creates `config/laboratory.local.toml` from the committed
 example, and runs read-only diagnostics. It does **not** install Pi, Node.js, a
-Fortran compiler or NRG, and it is safe to rerun.
+Fortran compiler or NRG, and it must not be rerun in pinned lanes without review.
 
 The NRG Pi extension prefers `<repository>/.venv/bin/python`; `NRG_PYTHON` is
 the explicit override when a different interpreter must be used.

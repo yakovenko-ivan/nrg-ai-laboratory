@@ -1,5 +1,7 @@
 # Documentation map — current and historical material
 
+**December candidate navigation:** the operator provisioning, build milestone and GitHub release workflow guides below describe the new ordinary route. Historical D2B and earlier procedures retain their qualification scopes.
+
 D2B baseline, 2026-12-02. Start with `AGENTS.md` for mandatory rules. Documentation never grants authority or overrides effective policy. The public source baseline and the private deployment/custody record are different objects.
 
 | Need | Current source |
@@ -9,6 +11,8 @@ D2B baseline, 2026-12-02. Start with `AGENTS.md` for mandatory rules. Documentat
 | Concrete research examples | [Worked campaigns](worked-campaigns.md), [workflows](workflows.md) |
 | Detailed commands and scientific procedure | [User guide](user-guide.md), [tool reference](tool-reference.md), [Pi skills](pi-skills.md) |
 | Conventional configuration | [Installation](installation.md), [configuration](configuration.md), [NRG integration](nrg-integration.md), [Pi integration](pi-integration.md) |
+| Native dependency provisioning | [Operator provisioning](operator-provisioning.md) |
+| Development milestone publication and Science reproduction | [Development and release workflow](development-release-workflow.md), [NRG build milestone](nrg-build-milestone.md) |
 | Permanent lanes and qualification | [Operational deployment](operational-deployment.md), [validation](validation.md) |
 | Public/private artifact boundary | [Repository policy](repository-policy.md) |
 

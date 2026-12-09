@@ -1,5 +1,7 @@
 # NRG AI Laboratory — architecture and operational boundaries
 
+**December candidate:** [ordinary agent-operated NRG compilation](nrg-build-milestone.md) is demonstrated in Development, with independent Science verification pending. The operator owns [third-party provisioning](operator-provisioning.md); Pi owns confirmed build requests using installed dependencies. [GitHub-mediated milestones](development-release-workflow.md) pass reviewed source, not executables, between independent lanes. This narrower ordinary route does not activate the suspended D3 supervisor or imply a native science grant. The baseline descriptions below preserve D2B scope.
+
 ## Operating views
 
 **Demonstrated now:** researcher → ordinary Pi evidence-only session → selected retained records → exploratory report. An independently configured and authorized conventional installation can also expose the ordinary campaign and analysis tools; that is conditional, not a claim about the staged lanes.
@@ -41,7 +43,7 @@ Solid arrows show the established ordinary research design; dashed arrows repres
 |---|---|
 | External NRG repository | Fortran core, physics, kinetics, package interfaces, task setup, build outputs. Not vendored into LAB. |
 | `AGENTS.md` | Ordinary-session instructions, trusted-source boundaries, approvals and scientific/custody rules. It is not by itself a security sandbox. |
-| `.pi/extensions/nrg-laboratory/` | Ordinary tool registration; compact bridge calls, UI gates and restricted-shell policy. `index.ts` declares 50 NRG tools. Verify effective registry before use. |
+| `.pi/extensions/nrg-laboratory/` | Ordinary tool registration; compact bridge calls, UI gates and restricted-shell policy. `index.ts` adds two ordinary build tools to the 50 D2B declarations. Verify effective registry before use. |
 | `.pi/skills/` | Campaign design, 0D ignition analysis, plot data and study-analysis procedures. Skills supply knowledge, not authority. |
 | `.pi/agents/` | Evidence, scientist, architect roles. Actual dispatch policy binds effective model, tools and role digest; frontmatter is not a grant. |
 | `agent_workspace/lab_bridge.py` | Human CLI and Pi bridge. Dispatches typed operations to deterministic code. |

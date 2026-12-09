@@ -1,5 +1,7 @@
 # Capabilities, evidence and qualification history
 
+**December candidate increment:** the ordinary 0D build capability has a real Development build result; Science and runtime/scientific acceptance are pending. The D2B evidence and historical fixture scopes below remain unchanged. See [build milestone](nrg-build-milestone.md).
+
 **D2B baseline, reviewed 2026-12-02.** This is an evidence/status catalog, not authorization. A source declaration is not proof of actual live registration. See [architecture](architecture.md), [workflow tutorial](workflows.md), [ordinary user guide](user-guide.md), and `AGENTS.md`.
 
 ## 1. Status definitions
@@ -18,6 +20,7 @@
 | Portable compute transfer | Conditional ordinary | Bundle export/portable executor/import; machine linkage separate from case identity; binary restart compatibility mandatory. Not an authenticated remote mission grant. |
 | Reproducible analysis | Conditional ordinary | Study templates, pilot selection, hash-bound pilot, per-case extraction and aggregation; raw-data integrity wrapper. |
 | Guarded development | Conditional ordinary | `dev_transactions.py`, isolated worktree, path allowlist and self-protected TCB, session-bound standing authorization; named tests, explicit candidate commit/discard. Not arbitrary source edits or autonomous promotion. |
+| Ordinary profile-driven NRG build | Development demonstrated; Science pending | `nrg_build_plan` / `nrg_build_execute`; reviewed 0D profile, installed CVODE/CGNS/HDF5, fresh confirmed build and evidence. See [build milestone](nrg-build-milestone.md). No runtime/science acceptance. |
 | Specialized interface build/equilibrium/L0/G2-L1 | Conditional narrow | Actual typed source-specific tools; exact pins, fresh output and operator confirmation; no arbitrary Fortran edits or generic native permission. |
 | Private typed GitHub bridge | Commissioned | A1.2 and OC2/OC4 actual exchanges; immutable claims, receipts and replay prevention; actual later PR/API identity proof. ACL-only legacy path weaker. Currently dormant in staged lanes. |
 | Specialist delegation | Commissioned | A1.3, OC5 scientist and architect; `role_dispatch.py` digest-pinned policy, trace and result custody. R5 remains a gate for permanent live dispatch; observed usage not hard billing. |

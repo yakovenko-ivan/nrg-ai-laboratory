@@ -1,5 +1,7 @@
 # Getting started — choose the correct Pi profile
 
+**Build candidate:** prepare the lane using [operator provisioning](operator-provisioning.md), then request the approved 0D build tools only after live registration and confirmation. See [the build milestone](nrg-build-milestone.md); Development demonstration does not activate Science or authorize a campaign.
+
 The staged D2B lanes are not activated research installations. Use only a verified existing ordinary installation or a separately approved no-tool session. No commands below authorize a new build, native run, grant, network transfer or deletion. Read [architecture](architecture.md) and [capabilities](capabilities.md).
 
 ## 1. Read-only evidence session

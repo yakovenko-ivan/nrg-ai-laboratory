@@ -1,5 +1,7 @@
 # Laboratory configuration
 
+**Ordinary build candidate:** the operator-owned schema-2 profile ([example](../config/nrg-build-profile.example.toml)) resides in the ignored lane-local `.local/build_profiles/` directory. Select its absolute path through `[build].profile` in `config/laboratory.local.toml`; use the invoking LAB's own base config, venv and independent NRG/build roots. The agent cannot create or edit the profile. See [operator provisioning](operator-provisioning.md). Runtime selection is a separate approved action. Generic preparation validation checks every configured interface; a 0D-only configuration must not advertise an absent 1D executable.
+
 NRG AI Laboratory Assistant v0.6 separates portable repository configuration
 from machine-local NRG/runtime configuration.
 

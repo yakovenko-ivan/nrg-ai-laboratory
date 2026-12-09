@@ -1,6 +1,6 @@
-# Ordinary Pi tool reference — D2B source declarations
+# Ordinary Pi tool reference — D2B and build candidate
 
-Exact names and descriptions extracted from `.pi/extensions/nrg-laboratory/index.ts` at the D2B tree. This is a source inventory, not actual registration/readiness or a grant. Use actual registered schemas for arguments; do not assume every tool is available to a session. The historical `nrg_mission` and OC5 adapters are outside discovery. See [capabilities](capabilities.md) and [workflows](workflows.md).
+D2B declarations retained from `.pi/extensions/nrg-laboratory/index.ts`, with the two ordinary build candidate declarations added below. This is a source inventory, not actual registration/readiness or a grant. Use actual registered schemas for arguments; do not assume every tool is available to a session. The historical `nrg_mission` and OC5 adapters are outside discovery. See [capabilities](capabilities.md) and [workflows](workflows.md).
 
 ## Ordinary campaign/discovery
 
@@ -52,6 +52,13 @@ Exact names and descriptions extracted from `.pi/extensions/nrg-laboratory/index
 - **`nrg_dev_test`** — Run a named trusted test profile (diff_check, targeted_pytest, full_pytest, lab_doctor, lab_config_validate) in the isolated worktree. Execute is bound to the confirmed candidate_tree_sha, head, and branch; a changed candidate or stale HEAD is rejected. Refuses if unexpected working-tree changes exist (working tree must match candidate index). Fixed normalized commands only; no shell; NOT an OS sandbox. Requires an active session-bound standing grant from transaction start; commit/discard remain separately confirmed.
 - **`nrg_dev_commit`** — Commit the validated staged candidate state on the agent-dev/<tid> branch only. Requires current-tree diff_check=pass and a current-tree pytest pass; rejects unexpected changes and current fail/integrity_failed. Execute is bound to the confirmed candidate_tree_sha, head, and branch; a stale HEAD (new commit with same tree) is rejected. No push/merge/rebase/tag. Requires confirmation.
 - **`nrg_dev_discard`** — Remove only the isolated worktree and agent-dev/<tid> branch for a transaction. Never deletes main-worktree content or scientific artifacts; never recursively removes a non-canonical path. Execute is bound to the confirmed state (head, tree, branch, staged, unexpected); a state change after confirmation is rejected. Return codes from git worktree remove and git branch -D are verified. Requires confirmation.
+
+## Ordinary NRG build requests
+
+- **`nrg_build_plan`** — Resolve `interface="0d_ignition_delay"` and optional operator-declared `backend` (reference `ifx`); verify source, installed dependencies, tool/environment identities and build settings. Return `can_build`, blockers and full plan SHA-256; no build.
+- **`nrg_build_execute`** — Require the same selectors and full `expected_plan_sha256`, re-plan, display the exact settings and require interactive confirmation. Configure/build in a fresh lane-local root; verify cache, CMake File API, artifacts and source post-check, retain failure evidence without silent retry. No dependency installation, arbitrary commands, runtime selection or CFD authorization.
+
+See [operator provisioning](operator-provisioning.md) for the profile example and [build milestone](nrg-build-milestone.md) for Development evidence and limitations.
 
 ## Specialized scientific engineering
 

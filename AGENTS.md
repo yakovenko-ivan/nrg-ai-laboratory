@@ -19,10 +19,44 @@ Act as a Laboratory Assistant. Translate scientific objectives into declarative 
 
 ## Trusted infrastructure
 
-Do not modify `nrg_analysis/`, `campaign_tools/campaign_generator_0d.py`, `campaign_tools/campaign_runner.py`, `.pi/extensions/`, trusted files under `config/`, or raw case data in `runs/` during ordinary research work. These are trusted infrastructure or experimental records. The external NRG checkout/build is also outside the agent-writable scientific layer; do not rebuild or modify NRG through ordinary laboratory operations.
+Do not modify `nrg_analysis/`, `campaign_tools/campaign_generator_0d.py`, `campaign_tools/campaign_runner.py`, `agent_workspace/nrg_build.py`, `.pi/extensions/`, trusted files under `config/`, or raw case data in `runs/` during ordinary research work. These are trusted infrastructure or experimental records. The external NRG checkout/build is also outside the agent-writable scientific layer; do not modify NRG source or rebuild it except through the specifically authorized, confirmed build tools below.
 
 Use registered `nrg_*` tools for laboratory state changes, scientific execution, campaign control, and other operations for which a trusted laboratory tool exists. A restricted read-only Pi `bash` channel is available only for inspection as described below. User-entered `!` shell commands are separate and remain under user control.
 
+## Ordinary NRG build requests
+
+`nrg_build_plan` / `nrg_build_execute` are the only authorized way for ordinary
+research sessions to request an NRG CMake build. The agent may choose only a
+reviewed interface key (`0d_ignition_delay`; 1D is not admitted yet) and an
+optional compiler backend declared by the operator. Lane, lane root, source
+root, pinned commit, compiler, dependency paths, generator, build-root parent,
+attempt id and limits come only from the operator-owned profile selected by
+`[build].profile` in machine-local configuration. That profile is the
+operator's explicit build authorization, not an authenticated sandbox; the
+direct CLI stays operator-controlled. The agent must never supply or edit those
+values, a shell command, an environment or a CMake flag, and must not create a
+profile or bypass `[build].profile`.
+
+Execution re-resolves the plan, displays its full identity, and requires an
+interactive confirmation whose expected digest equals the resolved full plan. A
+changed source commit, dirty tree, selector tree/hash, dependency identity, tool
+hash, environment identity, option, attempt or limit invalidates the plan and
+must be reported, not worked around. A failed, timed-out, cancelled or
+launch-failed stage stops the operation, retains its log and writes a failure
+receipt; never retry silently, delete a failed root, or fall back to another
+compiler/root. A retry of identical configuration requires a new
+operator-approved attempt id. A successful build is an artifact only: it does
+not select a runtime, authorize a campaign, or prove CGNS write/readback. Build
+products are never installed globally, never fetched, and never copied from a
+historical build cache. Process bounds are cooperative process-group and time
+limits, not an OS sandbox. Existing read-only shell restrictions and all
+confirmation gates remain unchanged.
+
+## Provisioning and milestone handoff
+
+The operator provisions and maintains compilers, native libraries and lane-local Python environments. Pi selects only approved installed dependencies through the confirmed ordinary build tools. No autonomous installation, downloads, sudo, dependency metadata repair, arbitrary flags or silent fallback. Missing prerequisites STOP with evidence. Read [operator provisioning](docs/operator-provisioning.md).
+
+Development milestones are reviewed and published as portable source/test/documentation candidates on public Git ancestry only under explicit publication approval. Science synchronizes the exact remote revision into its independent clone, builds fresh artifacts and independently verifies the capability in a real scientific task. Do not copy Development executables as a substitute for this verification. Science returns trusted-infrastructure failures to Development; corrected successors require publication and independent verification. Stable merge/tag follows separate Science acceptance and approval. Preserve earlier evidence; no automatic synchronization, push, merge, promotion, deletion or expanded authority. See [release workflow](docs/development-release-workflow.md).
 
 ## Guarded development transactions
 

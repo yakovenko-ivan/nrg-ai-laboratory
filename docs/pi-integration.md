@@ -40,10 +40,12 @@ Interpreter precedence is:
 
 ## NRG boundary
 
-The Pi project does not own or build the CFD solver.  NRG source,
-`package_interface/task_setup`, `computing_module`, and problem-specific package
-interfaces come from the external NRG project and are selected through local
-laboratory configuration.
+The Pi project does not own or modify the CFD solver source. NRG source,
+`package_interface/task_setup`, and compiled solver/interface products belong
+to the external NRG project. The reviewed `nrg_build_plan` and
+`nrg_build_execute` tools request builds using an operator-owned local profile
+and installed dependencies. Runtime selection remains separate. See
+[operator provisioning](operator-provisioning.md) and [tool reference](tool-reference.md).
 
 The trusted tool boundary is unchanged:
 

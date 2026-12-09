@@ -8,8 +8,8 @@ https://github.com/yakovenko-ivan/NRG
 
 The upstream repository separates the core `computing_module`, the
 `package_library`, and problem-specific `package_interface` sources.  Its CMake
-configuration writes runtime executables to the build `bin` directory for
-single-config generators.  NRG's package-interface tree also owns
+configuration writes runtime executables under `bin/$<CONFIG>` (for example `bin/Release`)
+in the demonstrated configuration.  NRG's package-interface tree also owns
 `package_interface/task_setup`, including chemistry and thermophysical data.
 
 ## Recommended local layout
@@ -26,9 +26,10 @@ nrg-ai-laboratory/
         task_setup/
 ```
 
-Clone/build NRG independently according to the upstream NRG documentation.  The
-assistant repository does not invoke a hidden build step and does not vendor the
-resulting binaries.
+Clone NRG independently according to the upstream NRG documentation.
+The ordinary build candidate requests explicit, confirmed NRG builds using
+[operator-provisioned dependencies](operator-provisioning.md). It neither
+invokes a hidden build step nor vendors the resulting binaries.
 
 ## Required laboratory resources
 

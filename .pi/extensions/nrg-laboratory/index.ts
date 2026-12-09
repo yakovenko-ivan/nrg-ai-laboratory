@@ -21,6 +21,9 @@ const READ_ONLY_SHELL_POLICY = process.env.NRG_READ_ONLY_SHELL_POLICY || join(PR
 const LONG_READ_ONLY_AUDIT_TIMEOUT_MS = 30 * 60_000;
 const E0_TIMEOUT_MS = 30 * 60_000;
 
+// Backend maximum is 1680 s; 1800 s leaves the 120 s cleanup reserve.
+const BUILD_TIMEOUT_MS = 30 * 60_000;
+
 
 const DEV_GRANT_TTL_MS = 8 * 60 * 60_000;
 
@@ -1453,6 +1456,76 @@ export default function (pi: ExtensionAPI) {
         return toolResult({ error: "build plan missing source/commit identity; refusing to build", plan });
       const execArgs = ["e0-build-execute", "--expected-source-sha256", plan.source_sha256, "--expected-commit", plan.commit];
       return toolResult(await bridge(execArgs, signal, E0_TIMEOUT_MS));
+    },
+  });
+
+  pi.registerTool({
+    name: "nrg_build_plan",
+    label: "NRG Build Plan",
+    description:
+      "Resolve an operator-profiled NRG CMake build plan for the reviewed 0D campaign interface (1D is not admitted yet). Reports lane/roots, source commit and selector tree identity, tool/dependency/environment hashes, exact argv, artifacts, attempt and limits. Never launches a build.",
+    promptSnippet: "Plan a profiled NRG build",
+    promptGuidelines: [
+      "Use before nrg_build_execute; the full plan digest binds execution.",
+      "Only reviewed interface/backend selectors are accepted; no paths, env or flags.",
+      "can_build=false with blockers is a planning result, not a build failure.",
+      "A build is not a runtime selection or campaign authorization.",
+    ],
+    parameters: Type.Object({
+      interface: Type.String({ enum: ["0d_ignition_delay"] }),
+      backend: Type.Optional(Type.String()),
+    }),
+    async execute(_id, params, signal) {
+      const args = ["build-plan", "--interface", params.interface];
+      if (params.backend) args.push("--backend", params.backend);
+      return toolResult(await bridge(args, signal, BUILD_TIMEOUT_MS));
+    },
+  });
+
+  pi.registerTool({
+    name: "nrg_build_execute",
+    label: "NRG Build Execute",
+    description:
+      "Re-resolve the operator-profiled NRG plan, display its full identity, require the matching expected plan digest, then run bounded configure/build/link/artifact stages in a fresh lane-local build root. Requires interactive confirmation.",
+    promptSnippet: "Execute a confirmed profiled NRG build",
+    promptGuidelines: [
+      "Only after nrg_build_plan and inspection of can_build/blockers.",
+      "Execution re-plans and rejects changed source, dependency, path, environment or setting identity.",
+      "A failed, timed-out, cancelled or launch-failed stage retains its log and failure receipt; never retry silently.",
+      "Cooperative process-group containment, not an OS sandbox or hard bridge cancellation.",
+    ],
+    parameters: Type.Object({
+      interface: Type.String({ enum: ["0d_ignition_delay"] }),
+      backend: Type.Optional(Type.String()),
+      expected_plan_sha256: Type.String(),
+    }),
+    async execute(_id, params, signal, _onUpdate, ctx) {
+      const planArgs = ["build-plan", "--interface", params.interface];
+      if (params.backend) planArgs.push("--backend", params.backend);
+      const planned = await bridge(planArgs, signal, BUILD_TIMEOUT_MS);
+      if (planned.error || !planned.can_build) return toolResult(planned);
+      if (!params.expected_plan_sha256 || planned.plan_sha256 !== params.expected_plan_sha256)
+        return toolResult({ error: "resolved plan does not match expected_plan_sha256; re-plan required", planned });
+      if (!ctx.hasUI) return toolResult({ error: "NRG build requires interactive confirmation", planned });
+      const p = planned.plan;
+      const ok = await ctx.ui.confirm(
+        "Build NRG with this exact resolved plan?",
+        `lane=${p.lane} source=${p.source_root} commit=${p.source_commit} ` +
+        `selector=${p.selector} file=${p.source_relative} backend=${p.backend} attempt=${p.attempt}\n` +
+        `build_root=${p.build_root}\noptions=${JSON.stringify(p.options)}\n` +
+        `Fortran=${p.compiler.path} (${p.compiler.version}) C=${p.c_compiler.path} (${p.c_compiler.version})\n` +
+        `dependencies=${JSON.stringify({
+          SUNDIALS_DIR: p.dependencies.SUNDIALS_DIR.path,
+          HDF5_DIR: p.dependencies.HDF5_DIR.path,
+          cgns_DIR: p.dependencies.cgns_DIR.path,
+        })}\nlimits=jobs:${p.parallel_jobs} timeout:${p.timeout_seconds}s free:${p.min_free_bytes}B\n` +
+        `plan=${planned.plan_sha256}`,
+      );
+      if (!ok) return toolResult({ cancelled: true, plan_sha256: planned.plan_sha256 });
+      const execArgs = ["build-execute", "--interface", params.interface,
+                        "--expected-plan-sha256", planned.plan_sha256];
+      if (params.backend) execArgs.push("--backend", params.backend);
+      return toolResult(await bridge(execArgs, signal, BUILD_TIMEOUT_MS));
     },
   });
 

@@ -1,10 +1,12 @@
 # Operational deployment — staged lanes and pending activation
 
-> **Status update (D2B):** source publication and independent non-native staging are accepted. The initial lane roots exist as inert staging; registry, CURRENT, native readiness and live supervisor are not activated. Earlier proposed-layout language below describes the design and historical gates, not a request to repeat deployment. D3 activation remains open; D4 destructive cleanup remains unauthorized. See [current architecture](architecture.md) and [capability status](capabilities.md).
+**Current ordinary route:** the Development build capability is demonstrated; Science remains pending. [Development and release workflow](development-release-workflow.md) defines the GitHub candidate handoff and independent Science build, not a local binary transfer. [Operator provisioning](operator-provisioning.md) owns the shared installed prerequisites. The registry/CURRENT procedure below is the historical supervised design, not a prerequisite to the separately approved ordinary build candidate or an activation instruction. D3 stays suspended and G HOLD.
+
+> **Status update (D2B):** source publication and independent non-native staging are accepted. The initial lane roots exist as inert staging; registry, CURRENT, native readiness and live supervisor are not activated. Earlier proposed-layout language below describes the design and historical gates, not a request to repeat deployment. D3 activation is suspended; D4 historical closure does not grant further cleanup. See [current architecture](architecture.md) and [capability status](capabilities.md).
 
 ## Scope and evidence
 
-OC1–OC5 qualified bounded fixture orchestration through the promotion boundary, not unrestricted research or native CFD. Exact historical packages remain the replay authority. The accepted D2B source is published and staged; it is not itself a selected or approved Science release. The normal Pi registry still needs D3 verification. Existing native/fixture commissioning extensions remain quarantined. No claim is made that arbitrary local research missions are currently admitted.
+OC1–OC5 qualified bounded fixture orchestration through the promotion boundary, not unrestricted research or native CFD. Exact historical packages remain the replay authority. The accepted D2B source is published and staged; it is not itself a selected or approved Science release. The general supervised registry still requires separate qualification; the ordinary build path does not activate it. Existing native/fixture commissioning extensions remain quarantined. No claim is made that arbitrary local research missions are currently admitted.
 
 ## Established staging layout and intended ownership
 

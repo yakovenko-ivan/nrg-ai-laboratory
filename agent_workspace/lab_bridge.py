@@ -4551,6 +4551,71 @@ def cmd_e0_build_execute(args: argparse.Namespace, lab: Laboratory) -> int:
         return emit({"error": f"{type(exc).__name__}: {exc}", "built": False}, 2)
 
 
+# ---------------------------------------------------------------------------
+# Ordinary profile-driven NRG build (capability v2).  Operational settings come
+# only from the operator-owned local profile selected by [build].profile; the
+# agent supplies only a reviewed interface key and an optional backend key.
+# The profile is the operator's explicit build authorization, not an
+# authenticated sandbox; direct CLI use stays operator-controlled.
+# ---------------------------------------------------------------------------
+
+def _build_profile_path(lab: Laboratory) -> Path:
+    root = Path(__file__).resolve().parent.parent
+    if lab.research_root.resolve() != root or lab.config_path.resolve() != root / "config/laboratory.toml":
+        raise RuntimeError("NRG build requires the invoking LAB's own configuration and research root")
+    if Path(sys.prefix).resolve() != (root / ".venv").resolve():
+        raise RuntimeError("NRG build requires the invoking LAB's own virtual environment")
+    local = root / "config/laboratory.local.toml"
+    if local.is_symlink() or lab.local_config_path != local or not local.is_file():
+        raise RuntimeError("NRG build requires the lane-local laboratory.local.toml")
+    with local.open("rb") as fh:
+        data = tomllib.load(fh)
+    table = data.get("build")
+    raw = table.get("profile") if isinstance(table, dict) else None
+    if not isinstance(raw, str) or not raw.strip():
+        raise RuntimeError("local [build].profile is required")
+    path = Path(raw).expanduser()
+    if not path.is_absolute() or path.parent != root / ".local/build_profiles" or path.resolve() != path:
+        raise RuntimeError("build profile must be an absolute, non-symlink lane-local build_profiles file")
+    return path
+
+
+def _build_profile_for_lane(lab: Laboratory) -> dict[str, Any]:
+    from agent_workspace.nrg_build import load_profile
+
+    root = Path(__file__).resolve().parent.parent
+    profile = load_profile(_build_profile_path(lab))
+    if (Path(profile["source"]["lane_root"]) != root.parent
+            or Path(profile["source"]["root"]) != root / ".local/NRG"
+            or Path(profile["build"]["root_parent"]) != root.parent / "build"):
+        raise RuntimeError("build profile source/build roots do not belong to the invoking LAB lane")
+    return profile
+
+
+def cmd_build_plan(args: argparse.Namespace, lab: Laboratory) -> int:
+    try:
+        from agent_workspace.nrg_build import resolve_plan
+
+        profile_path = _build_profile_path(lab)
+        planned = resolve_plan(_build_profile_for_lane(lab), args.interface, args.backend)
+        planned["profile"] = str(profile_path)
+        return emit(planned, 0 if planned["can_build"] else 3)
+    except Exception as exc:  # noqa: BLE001 -- fail closed
+        return emit({"error": f"{type(exc).__name__}: {exc}", "can_build": False}, 2)
+
+
+def cmd_build_execute(args: argparse.Namespace, lab: Laboratory) -> int:
+    try:
+        from agent_workspace.nrg_build import execute_build
+
+        receipt = execute_build(
+            _build_profile_for_lane(lab), args.interface, args.expected_plan_sha256, args.backend
+        )
+        return emit(receipt, 0 if receipt.get("status") == "succeeded" else 2)
+    except Exception as exc:  # noqa: BLE001 -- fail closed, no retry
+        return emit({"error": f"{type(exc).__name__}: {exc}", "status": "failed"}, 2)
+
+
 def cmd_e0_validate_plan(args: argparse.Namespace, lab: Laboratory) -> int:
     try:
         cfg = _e0_config(lab, operation="validation")
@@ -5115,6 +5180,15 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--expected-source-sha256", default=None)
     s.add_argument("--expected-commit", default=None)
 
+    s = sub.add_parser("build-plan")
+    s.add_argument("--interface", choices=["0d_ignition_delay"], required=True)
+    s.add_argument("--backend", default=None)
+
+    s = sub.add_parser("build-execute")
+    s.add_argument("--interface", choices=["0d_ignition_delay"], required=True)
+    s.add_argument("--backend", default=None)
+    s.add_argument("--expected-plan-sha256", required=True)
+
     s = sub.add_parser("e0-validate-plan")
     # Opt-in availability probe only: importing Cantera requires explicit
     # operator authorization, so planning never imports it by default.
@@ -5214,6 +5288,8 @@ def main() -> int:
             "dev-discard-execute": cmd_dev_discard_execute,
             "e0-build-plan": cmd_e0_build_plan,
             "e0-build-execute": cmd_e0_build_execute,
+            "build-plan": cmd_build_plan,
+            "build-execute": cmd_build_execute,
             "e0-validate-plan": cmd_e0_validate_plan,
             "e0-validate-execute": cmd_e0_validate_execute,
             "l0-audit-plan": cmd_l0_audit_plan,
