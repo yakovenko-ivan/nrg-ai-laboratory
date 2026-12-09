@@ -1,10 +1,13 @@
 # Installation and bootstrap
 
+**Current candidate:** [operator provisioning](operator-provisioning.md) is the authoritative dependency installation procedure for the reviewed ordinary NRG build route. The operator owns installation and maintenance; the agent only requests confirmed NRG builds using installed packages. The historical bootstrap below is not a request to reinstall existing lanes.
+
 > **Scope:** historical ordinary-install procedure. Do not rerun bootstrap or dependency installation on verified D2B staged lanes. The staged deployment uses pinned offline provisioning; see [architecture](architecture.md) and [operational deployment](operational-deployment.md).
 
 The ordinary installation of NRG AI Laboratory Assistant uses a **Git checkout**. Package version at the D2B baseline is 0.7.0; this is not the pinned offline staging procedure.  It is an
-agentic research supplement to the external NRG CFD package; it does not ship or
-build NRG itself.
+agentic research supplement to the external NRG CFD package; it does not ship NRG.
+The ordinary build candidate can configure and compile the external checkout
+using operator-provisioned dependencies, under the approved build tools.
 
 ## Prerequisites
 

@@ -1,0 +1,60 @@
+# Operator-owned NRG build profile — portable example for the December milestone.
+# Copy to <lane>/.local/build_profiles/development_ifx.toml, replace every example path and verify identities
+# on the host, then select it with machine-local config:
+#   [build]
+#   profile = "/absolute/path/to/nrg-lab-dev/LAB/.local/build_profiles/development_ifx.toml"
+# Set lane = "science" and use the separate Science roots for independent verification.
+# The agent never writes this file. Local profile selection and interactive
+# operator confirmation are required; this example grants no authority.
+
+schema_version = 2
+
+[source]
+lane = "development"
+lane_root = "/absolute/path/to/nrg-lab-dev"
+root = "/absolute/path/to/nrg-lab-dev/LAB/.local/NRG"
+commit = "f242e4e9a0950d3c7d6d12e2ca78f16041b652af"
+
+[build]
+root_parent = "/absolute/path/to/nrg-lab-dev/build"
+cmake = "/usr/bin/cmake"            # must report 3.28.3
+generator = "Ninja"
+parallel_jobs = 4
+timeout_seconds = 1200              # <= 1680 (1800 bridge - 120 cleanup reserve)
+min_free_bytes = 5368709120         # 5 GiB planning preflight, not a quota
+attempt = "01"                      # new value for any retry of the same config
+
+[compilers.ifx]
+fortran = "/opt/intel/oneapi/compiler/2026.2/bin/ifx"
+c = "/usr/bin/gcc"
+family = "IntelLLVM"
+# Per-tool version substrings (must not be shared across compilers).
+fortran_version = "2026.2.0"
+c_version = "13.3.0"
+
+[options]
+NRG_ENABLE_OPENMP = "ON"
+NRG_ENABLE_CVODE = "ON"
+NRG_ENABLE_CGNS = "ON"
+NRG_USE_SYSTEM_CGNS = "ON"
+NRG_ENABLE_CHEMISTRY_PROFILE = "OFF"
+
+[dependencies]
+SUNDIALS_DIR = "/opt/nrg-dependencies/sundials-7.7.0-ifx/lib/cmake/sundials"
+HDF5_DIR = "/opt/nrg-dependencies/hdf5-1.14.6/cmake"
+cgns_DIR = "/opt/nrg-dependencies/cgns-4.5.2/lib/cmake/cgns"
+# Installed tree: headers in include, Fortran modules in fortran, archives in lib.
+sundials_include = "/opt/nrg-dependencies/sundials-7.7.0-ifx/include"
+sundials_module = "/opt/nrg-dependencies/sundials-7.7.0-ifx/fortran"
+sundials_lib = "/opt/nrg-dependencies/sundials-7.7.0-ifx/lib"
+hdf5_include = "/opt/nrg-dependencies/hdf5-1.14.6/include"
+hdf5_lib = "/opt/nrg-dependencies/hdf5-1.14.6/lib"
+cgns_include = "/opt/nrg-dependencies/cgns-4.5.2/include"
+cgns_lib = "/opt/nrg-dependencies/cgns-4.5.2/lib"
+# Active version macros are checked (comments ignored); configure/File API
+# evidence is the actual target/link verification.
+sundials_version = "7.7.0"
+hdf5_version = "1.14.6"
+cgns_version = "4.5.2"
+# Operator attestation only; real proof is the CMake File API link evidence.
+cgns_hdf5_static = true

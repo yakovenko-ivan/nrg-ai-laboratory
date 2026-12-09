@@ -10,7 +10,7 @@ This repository supplies the Pi-facing laboratory tools, deterministic campaign
 orchestration, trusted execution/provenance logic, reusable Python analysis, and
 scientific-study workflow needed to conduct CFD/combustion research with NRG.
 
-Package version: **v0.7.0** (unchanged). Current documented source baseline: **D2B portable consolidation**. Public source publication and independent inert Science/Development staging are accepted; general permanent activation, native mission authority, advisor/remote dispatch and historical cleanup are not implied.
+Package version: **v0.7.0** (unchanged). This source candidate adds ordinary agent-operated NRG compilation, demonstrated in Development; independent Science acceptance is pending. The D2B portable baseline and separate staging remain the historical foundation. No general supervisor activation, native mission authority, advisor/remote dispatch or cleanup is implied.
 
 ## Start here — current architecture and use
 
@@ -19,7 +19,10 @@ Package version: **v0.7.0** (unchanged). Current documented source baseline: **D
 - [Getting started: first Pi session](docs/getting-started.md)
 - [Workflow tutorial and examples](docs/workflows.md)
 - [Documentation map and historical references](docs/documentation-map.md)
-- [50 ordinary Pi tool declarations](docs/tool-reference.md)
+- [Ordinary Pi tool reference](docs/tool-reference.md)
+- [Operator provisioning](docs/operator-provisioning.md)
+- [Development and release workflow](docs/development-release-workflow.md)
+- [NRG build milestone](docs/nrg-build-milestone.md)
 - [Conventional user guide](docs/user-guide.md) (earlier campaign interface reference; current scope takes precedence)
 
 The D2B source profile was accepted with 1063 passed and 3 expected optional skips; this is not a new tag or a production CFD readiness claim. Read `AGENTS.md` and the current capability status before choosing any operation.
@@ -28,7 +31,7 @@ The D2B source profile was accepted with 1063 passed and 3 expected optional ski
 
 This laboratory prioritizes **concrete scientific tasks and researcher productivity**, not infrastructure for its own sake. The three intended product modes are: **Mode 1**, agent-managed scientific campaigns from interface and build through execution, reference validation and reporting; **Mode 2**, reviewed NRG computing-core candidates tested through automated numerical campaigns; and **Mode 3**, laboratory infrastructure development primarily inside an operator-controlled Xubuntu VirtualBox VM. Mode 1/2 portability to Windows 11/WSL2 is a key requirement.
 
-**Roadmap is not current capability:** the published v0.7.0 laboratory already provides 0D/1D campaign/analysis tools, but does not yet authorize ordinary Pi agents to modify/build NRG source or autonomously develop the computing core. Existing [AGENTS.md](AGENTS.md) permissions remain in force. The original equilibrium milestone belongs to the historical roadmap. The present priorities are documentation, custody and minimal evidence-driven operational integration; no new native experiment is authorized by this page.
+**Roadmap is not current authority:** existing campaign/analysis tools are distinct from the newly demonstrated, operator-confirmed 0D build capability. Pi may request a reviewed NRG build using installed dependencies under [AGENTS.md](AGENTS.md), not modify NRG source or autonomously develop the core. The original equilibrium milestone remains a historical reference. No new native experiment is authorized by this page.
 
 Read [three modes](docs/scientific-modes.md), [historical implementation roadmap](docs/scientific-roadmap.md), [historical equilibrium mission](docs/mode1-equilibrium-pilot.md), and [installation](docs/installation.md).
 
