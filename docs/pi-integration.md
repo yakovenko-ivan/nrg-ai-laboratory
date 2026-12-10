@@ -2,7 +2,7 @@
 
 For the demonstrated no-tool evidence session, see [getting started](getting-started.md#1-read-only-evidence-session). The ordinary extension is a different profile.
 
-> **Scope:** conventional extension contract; source presence does not establish current Pi registration. See [current architecture](architecture.md) and [tool reference](tool-reference.md). For permanent activation bind the actual lane venv and policy explicitly; do not rely on interpreter fallback or load quarantined adapters.
+> **Scope:** conventional extension contract; source presence does not establish current Pi registration. See [current architecture](architecture.md) and [tool reference](tool-reference.md). For ordinary lane operation bind the actual lane venv and policy explicitly; do not rely on interpreter fallback or load quarantined adapters.
 
 The NRG AI Laboratory Assistant uses a project-local Pi extension and project
 skills while delegating laboratory state changes to trusted `nrg_*` tools.
@@ -73,6 +73,8 @@ or the source campaign `cases.csv` changes.  Pilot outputs are development
 products and are not campaign-wide scientific evidence.
 
 ## Fresh ordinary installation only (not staged lanes)
+
+Current build/runtime startup is in [getting started](getting-started.md). The commands below apply to fresh conventional environments, not a source synchronization of a verified lane.
 
 ```bash
 python3 scripts/bootstrap.py --dev --init-local-config

@@ -1,6 +1,6 @@
 # Worked research tutorials — 0D and 1D
 
-These examples use existing tracked definitions, not new scientific acceptance or authorization. Preview does not execute NRG but both generators initialize configured output roots. The 0D preview additionally validates the preparation runtime (task_setup and configured executables), while the 1D preview does not require that runtime. Therefore neither should be treated as a strictly no-write filesystem operation. A preview is non-native; prepare/start invokes native mechanisms and is conditional on a separately qualified ordinary environment, exact inputs and explicit approvals. Do not run these commands in the inert permanent lanes or to bypass G HOLD. The historical example TOMLs define their own parameters; do not silently substitute values from other campaigns.
+These examples use existing tracked definitions, not new scientific acceptance or authorization. Preview does not execute NRG but both generators initialize configured output roots. The 0D preview additionally validates the preparation runtime (task_setup and configured executables), while the 1D preview does not require that runtime. Therefore neither should be treated as a strictly no-write filesystem operation. A preview is non-native; prepare/start invokes native mechanisms and is conditional on a separately qualified ordinary environment, exact inputs and explicit approvals. Use only an independently configured ordinary lane with approval; never bypass G HOLD. The historical example TOMLs define their own parameters; do not silently substitute values from other campaigns.
 
 ## 1. 0D ignition delay: mechanism, temperature and pressure
 
@@ -78,4 +78,4 @@ nrg-lab run-study --study "$STUDY"
 nrg-lab study-summary --study "$STUDY"
 ```
 
-Expected artifacts: study metadata, analysis config/script, per-case results with explicit missing/failed entries, aggregated tables, figures and conclusions. No numeric outcome is predicted here. See [user guide](user-guide.md#34-create-a-scientific-study) and [workflows](workflows.md). These steps describe the existing ordinary tools; preparation/execution and scientific validity have not been retested on the staged lanes.
+Expected artifacts: study metadata, analysis config/script, per-case results with explicit missing/failed entries, aggregated tables, figures and conclusions. No numeric outcome is predicted here. See [user guide](user-guide.md#34-create-a-scientific-study) and [workflows](workflows.md). These steps describe the existing ordinary tools; the specific historical examples have not been rerun for v0.8.0; the separate KSC25 demonstration is recorded in [release notes](release-v0.8.0.md).

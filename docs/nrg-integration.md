@@ -27,7 +27,7 @@ nrg-ai-laboratory/
 ```
 
 Clone NRG independently according to the upstream NRG documentation.
-The ordinary build candidate requests explicit, confirmed NRG builds using
+The ordinary 0D build tools request explicit, confirmed NRG builds using
 [operator-provisioned dependencies](operator-provisioning.md). It neither
 invokes a hidden build step nor vendors the resulting binaries.
 
@@ -42,7 +42,7 @@ runtime.computing_module
 runtime.package_interface_0d
 ```
 
-Typical local configuration for an NRG checkout elsewhere on disk is:
+For a conventional installation with all advertised interfaces present, a typical local overlay is shown below. If only 0D is present, use the complete [0D-only runtime profile](configuration.md#0d-only-runtime-profile), not an overlay that inherits a missing 1D executable:
 
 ```toml
 [paths]

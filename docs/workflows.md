@@ -1,6 +1,6 @@
 # Workflow tutorial — practical use and limits
 
-**Baseline:** D2B, 2026-12-02. Read [architecture](architecture.md) and [capabilities](capabilities.md) first. Examples marked conditional are walkthroughs, not permission to operate the inert permanent lanes. `AGENTS.md`, actual tool signatures, configuration, approved paths and live policy govern. No procedure here authorizes publication, deletion, new grants, native runs or trusted edits. Start with [getting started](getting-started.md) and [worked 0D/1D campaigns](worked-campaigns.md) for explicit input decks, CLI stages and acceptance checks. The [user guide](user-guide.md) is the detailed conventional command reference.
+Current ordinary workflow for v0.8.0. [Getting started](getting-started.md) owns the build/runtime sequence; [capabilities](capabilities.md) owns qualification. A verified 0D end-to-end demonstration exists, not a general grant. All other operations require their actual prerequisites, live registration and approvals. Historical H–J remain separately gated.
 
 ## 1. Which workflow should I choose?
 
@@ -9,7 +9,7 @@
 | Interpret existing scientific results and choose next experiment | A | Demonstrated without tools |
 | Discover a configured laboratory and inspect existing study | B | Conditional ordinary |
 | Design/preview new 0D/1D campaign | C | Conditional ordinary |
-| Execute/monitor approved case campaign | D | Conditional ordinary; requires actual configured native runtime and approval; not staged D2B |
+| Execute/monitor approved case campaign | D | 0D demonstrated; actual configured runtime and approval required |
 | Analyze large completed campaign | E | Conditional ordinary, exact study pilot gate |
 | Run prepared campaign on another compute host | F | Conditional ordinary portable transfer |
 | Repair an approved unprotected LAB feature | G | Conditional guarded interactive development |
@@ -29,7 +29,7 @@ Actual example: a read-only scientific lead compared three retained homogeneous-
 
 ## B. Inspect an already configured ordinary laboratory
 
-Prerequisites: approved checkout, verified local Python interpreter/configuration, verified live registry, and read-only access to the named workspace. A staged inert lane is not an ordinary activated laboratory. For a qualified ordinary installation the equivalent existing CLI commands (from the designated LAB root) are:
+Prerequisites: approved checkout, verified local Python interpreter/configuration, verified live registry, and read-only access to the named workspace. An inert staging record alone is not ordinary runtime readiness. For a qualified ordinary installation the equivalent existing CLI commands (from the designated LAB root) are:
 
 ```bash
 .venv/bin/python -m agent_workspace.lab_bridge lab-info
@@ -53,7 +53,7 @@ The existing [user guide](user-guide.md#8-stage-0-define-and-preview-a-campaign)
 
 ## D. Execute an approved conventional campaign
 
-This workflow is for an already qualified ordinary configured lab, not a route around G or D3. Verify external NRG source, package-interface and computing_module hashes, actual parser cwd/task_setup, consumed controls, expected outputs, exact cases, wall/space bounds, and operator approvals. Use `nrg_campaign_generate`, `nrg_campaign_prepare_cases`, `nrg_campaign_identity_inspect`, then `nrg_campaign_start` with confirmation. Use structured `nrg_campaign_job_status`, `nrg_campaign_execution_summary`; use pause/stop tools under policy. If the goal is physical quasistationarity, choose the reviewed physical termination path with its profile and validate independently from raw history. Do not infer native final time from last saved row. Preserve STOP and failed attempts. No unapproved retry; completed logical cases ordinarily remain protected. Reset is a distinct destructive exception requiring exact plan approval; append for new identities. Compare actual finite solutions against independently converged references and invariant criteria before calling science PASS. See user guide Parts I/II for complete syntax.
+The ordinary 0D workflow was demonstrated in KSC25; other operations require their own readiness and approval. It is not a route around G or D3. Verify external NRG source, package-interface and computing_module hashes, actual parser cwd/task_setup, consumed controls, expected outputs, exact cases, wall/space bounds, and operator approvals. Use `nrg_campaign_generate`, `nrg_campaign_prepare_cases`, `nrg_campaign_identity_inspect`, then `nrg_campaign_start` with confirmation. Use structured `nrg_campaign_job_status`, `nrg_campaign_execution_summary`; use pause/stop tools under policy. If the goal is physical quasistationarity, choose the reviewed physical termination path with its profile and validate independently from raw history. Do not infer native final time from last saved row. Preserve STOP and failed attempts. No unapproved retry; completed logical cases ordinarily remain protected. Reset is a distinct destructive exception requiring exact plan approval; append for new identities. Compare actual finite solutions against independently converged references and invariant criteria before calling science PASS. See user guide Parts I/II for complete syntax.
 
 ## E. Analyze a completed study
 

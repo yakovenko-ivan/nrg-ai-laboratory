@@ -1,9 +1,6 @@
 # Laboratory configuration
 
-**Ordinary build candidate:** the operator-owned schema-2 profile ([example](../config/nrg-build-profile.example.toml)) resides in the ignored lane-local `.local/build_profiles/` directory. Select its absolute path through `[build].profile` in `config/laboratory.local.toml`; use the invoking LAB's own base config, venv and independent NRG/build roots. The agent cannot create or edit the profile. See [operator provisioning](operator-provisioning.md). Runtime selection is a separate approved action. Generic preparation validation checks every configured interface; a 0D-only configuration must not advertise an absent 1D executable.
-
-NRG AI Laboratory Assistant v0.6 separates portable repository configuration
-from machine-local NRG/runtime configuration.
+Two configurations serve distinct purposes: canonical base + operator-owned local build overlay for builds; separately selected complete runtime profile for scientific operations. See [getting started](getting-started.md). The schema-2 [build profile](../config/nrg-build-profile.example.toml) lives in `.local/build_profiles/`; `[build].profile` selects its absolute path in `config/laboratory.local.toml`. Agents cannot edit either file.
 
 ## Configuration layers
 
@@ -92,6 +89,30 @@ not available for `${NRG_SOURCE_ROOT}` substitution.  Expansion is generic;
 the loader does not require these particular environment-variable names.
 
 See `nrg-integration.md` for NRG build-layout details.
+
+## 0D-only runtime profile
+
+The portable base lists both 0D and 1D interfaces. A local overlay recursively merges tables and cannot remove an inherited key merely by omitting it. Generic preparation validation checks every configured interface. If only the 0D interface was built, use a complete standalone ignored configuration named `laboratory.local.toml` (for example under `.local/runtime_profiles/<study>/`). Do not fake the 1D executable or edit the tracked defaults. Substitute the verified absolute paths before use:
+
+```toml
+[paths]
+research_root = "/absolute/path/to/science/LAB"
+campaign_root = "campaigns"
+runs_root = "runs"
+studies_root = "agent_workspace/studies"
+task_setup_template = ".local/NRG/package_interface/task_setup"
+
+[runtime]
+computing_module = "/absolute/path/to/science/build/<receipt-root>/bin/Release/computing_module"
+package_interface_0d = "/absolute/path/to/science/build/<receipt-root>/bin/Release/package_interface_0D_ignition_delay_campaign"
+
+[execution]
+default_threads = 1
+runner_config = "config/campaign_runner.json"
+termination_profiles = "config/termination_profiles.json"
+```
+
+Operator verifies exact build receipt, binary SHA-256, executable permission, `ldd` without unresolved libraries or cross-lane paths, and NRG task resources. In the approved initialized lane shell (from LAB), unset `NRG_LABORATORY_LOCAL_CONFIG`, set `NRG_LABORATORY_CONFIG` to the absolute standalone file and bind `NRG_PYTHON` to the lane venv. Start a new Pi session and inspect `nrg_lab_info`: correct root/hashes, `execution_ready` and `preparation_ready_0d` true; 1D not selected. This deliberately does not inherit the canonical build overlay. The build bridge requires the canonical base plus sibling local overlay, so restore those selectors for a future build session. No automatic runtime selection or change to trusted policy.
 
 ## Local research workspaces
 

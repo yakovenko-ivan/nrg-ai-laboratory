@@ -1,27 +1,45 @@
-# Documentation map — current and historical material
+# Documentation index
 
-**December candidate navigation:** the operator provisioning, build milestone and GitHub release workflow guides below describe the new ordinary route. Historical D2B and earlier procedures retain their qualification scopes.
+This index separates **current operating instructions**, **reference material**, and **historical evidence**. Start with [AGENTS.md](../AGENTS.md) for binding agent instructions. Documents never grant execution or publication authority.
 
-D2B baseline, 2026-12-02. Start with `AGENTS.md` for mandatory rules. Documentation never grants authority or overrides effective policy. The public source baseline and the private deployment/custody record are different objects.
+## Current guides — read in this order
 
-| Need | Current source |
+| Guide | Owns |
 |---|---|
-| First session | [Getting started](getting-started.md) |
-| Architecture, state and limits | [Architecture](architecture.md), [capabilities](capabilities.md) |
-| Concrete research examples | [Worked campaigns](worked-campaigns.md), [workflows](workflows.md) |
-| Detailed commands and scientific procedure | [User guide](user-guide.md), [tool reference](tool-reference.md), [Pi skills](pi-skills.md) |
-| Conventional configuration | [Installation](installation.md), [configuration](configuration.md), [NRG integration](nrg-integration.md), [Pi integration](pi-integration.md) |
-| Native dependency provisioning | [Operator provisioning](operator-provisioning.md) |
-| Development milestone publication and Science reproduction | [Development and release workflow](development-release-workflow.md), [NRG build milestone](nrg-build-milestone.md) |
-| Permanent lanes and qualification | [Operational deployment](operational-deployment.md), [validation](validation.md) |
-| Public/private artifact boundary | [Repository policy](repository-policy.md) |
+| [Architecture](architecture.md) | Components, two lanes, trust and capability boundaries |
+| [Installation](installation.md) | First installation sequence and environment selection |
+| [Operator provisioning](operator-provisioning.md) | Native dependency builds, CMake export repair, Python dependencies |
+| [Configuration](configuration.md) | Base/overlay precedence, build profile, runtime selection |
+| [Getting started](getting-started.md) | First Pi build and scientific session |
+| [Workflows](workflows.md) | Research and guarded Development procedures |
+| [Worked campaigns](worked-campaigns.md) | Existing concrete 0D/1D examples |
+| [Development and release workflow](development-release-workflow.md) | GitHub milestones, independent Science acceptance, stable release |
+| [Capabilities](capabilities.md) | Current demonstrated/conditional/dormant status |
 
-## Historical references (retain paths)
+## Detailed references — consult when needed
 
-The original [scientific roadmap](scientific-roadmap.md), [E0 proposal](mode1-equilibrium-pilot.md), [E0 implementation brief](e0_mode3_implementation_brief.md), [A1 1D plan](a1_1d_qualification_plan.md), [two-lane increment](two-lane-integration.md), [three modes](scientific-modes.md), [repository checklist](repository-creation-checklist.md), [WSL2 procedure](wsl2-deployment.md), [staged study migration](staged-study-analysis-v0.5.9-migration.md) and [validation](staged-study-analysis-v0.5.9-validation.md) preserve earlier designs and evidence. Release notes [0.6.0](release-v0.6.0.md), [0.6.1](release-v0.6.1.md) and [0.7.0](release-v0.7.0.md) are snapshots. Do not interpret old future tense as a current backlog. Do not relocate these files without checking inbound links and instructions.
+- [Conventional user guide](user-guide.md): detailed command syntax and older examples; current workflow and scope take precedence.
+- [Tool reference](tool-reference.md), [Pi integration](pi-integration.md), [Pi skills](pi-skills.md): registered interface and procedural knowledge.
+- [NRG integration](nrg-integration.md), [environment diagnostics](environment-diagnostics.md): external-resource contract and troubleshooting.
+- [Study protocol](../agent_workspace/STUDY_PROTOCOL.md): scientific methods, evidence, and output obligations.
+- [Operational deployment](operational-deployment.md), [repository policy](repository-policy.md): lane ownership, synchronization and artifact custody.
 
-## Instruction ownership
+## Releases and evidence
 
-`AGENTS.md`: mandatory behavior/authority; `.pi/skills/`: task-specific procedures; `.pi/agents/`: role defaults, not grants; effective runtime policy and exact approved mission: actual permissions and acceptance; public docs: explanatory reference; private handoff and evidence register: deployment identities, decisions and receipts. Keep mission prompts specific to objective, state card, evidence, budget and acceptance/STOP. Do not duplicate the entire manual in each prompt. The protected AGENTS file remains intact; any future shortening needs a clause-by-clause review against effective policy.
+- [v0.8.0](release-v0.8.0.md): scoped release acceptance, limitations and reproduction record.
+- [NRG build milestone](nrg-build-milestone.md): development campaign and independently reproduced build.
+- Earlier release snapshots: [v0.7.0](release-v0.7.0.md), [v0.6.1](release-v0.6.1.md), [v0.6.0](release-v0.6.0.md).
 
-Private control identities, historical raw data, private receipts, actual host paths and credentials are not part of this public documentation.
+## Historical engineering and commissioning references
+
+These are retained for evidence and design context, not as a current installation checklist. Do not execute old instructions merely because they appear in these documents.
+
+- [Scientific roadmap](scientific-roadmap.md), [three modes](scientific-modes.md), [E0 proposal](mode1-equilibrium-pilot.md), [E0 implementation brief](e0_mode3_implementation_brief.md), [A1 1D plan](a1_1d_qualification_plan.md).
+- [Two-lane engineering increment](two-lane-integration.md), [previous operational design](https://github.com/yakovenko-ivan/nrg-ai-laboratory/blob/4bd76adc3691bcc68b074626a7d944482325ed5c/docs/operational-deployment.md), [D2B/OC evidence catalog](https://github.com/yakovenko-ivan/nrg-ai-laboratory/blob/4bd76adc3691bcc68b074626a7d944482325ed5c/docs/capabilities.md).
+- [Earlier WSL2 procedure](wsl2-deployment.md), [repository checklist](repository-creation-checklist.md), [v0.6 validation](validation.md), [staged study migration](staged-study-analysis-v0.5.9-migration.md) and [validation](staged-study-analysis-v0.5.9-validation.md).
+
+## Ownership and maintenance
+
+Keep one authoritative location per topic. Link rather than duplicate commands and current status tables. The release record is a dated evidence snapshot; capabilities describes the current scope; historical documents retain their dates and verdicts. Preserve existing reference paths and anchors where practical. The previous complete documentation remains available through the exact Git revision above. Update the index and check local links when adding or moving a guide.
+
+Public docs contain portable procedures and sanitized evidence summaries only. Exact host paths, raw receipts, private policies/identities and live scientific results remain in operator custody.

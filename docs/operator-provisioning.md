@@ -1,6 +1,6 @@
 # Operator provisioning for agent-operated NRG builds
 
-**Reference configuration: 2026-12-09.** Demonstrated in Development for a combined Intel Fortran Release build of NRG and its 0D ignition-delay interface. Independent Science reproduction is pending. This guide describes a versioned installation procedure, not a grant to install software, compile, run a campaign or publish a release.
+**Reference configuration: 2026-12-09.** Demonstrated in Development for a combined Intel Fortran Release build of NRG and its 0D ignition-delay interface. The installed configuration was independently reproduced in Science on the same host; see [release record](release-v0.8.0.md). This guide describes a versioned installation procedure, not a grant to install software, compile, run a campaign or publish a release.
 
 ## 1. Responsibility and installation model
 
@@ -252,4 +252,4 @@ The resulting `bin/Release/computing_module` and `bin/Release/package_interface_
 
 Retain source/archive identities, exact toolchain versions, configure cache/options, installed headers, modules, archives and CMake configuration hashes, package-export correction and its verification, and the build receipt. Check the actual environment at each lane's build. Do not store machine-local paths, raw logs, local profiles, credentials, binaries or scientific output in public Git history. Publish the portable guide and configuration example; keep the exact local manifest and evidence in operator custody.
 
-The combined Development build demonstrates this particular configuration, not every platform or compiler. The commands above consolidate the observed successful provisioning operations and the tested repair; they are not a claim that a new-machine install from fresh downloaded archives has already been executed. Science must independently build the published candidate and qualify its actual runtime. See [development and release workflow](development-release-workflow.md) and [build milestone](nrg-build-milestone.md).
+The combined Development build demonstrates this particular configuration, not every platform or compiler. The commands above consolidate the observed successful provisioning operations and the tested repair; they are not a claim that a new-machine install from fresh downloaded archives has already been executed. Science independently built the published candidate and used its own runtime in KSC25. This does not qualify a fresh installation on another host. See [development and release workflow](development-release-workflow.md) and [build milestone](nrg-build-milestone.md).

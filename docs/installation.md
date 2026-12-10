@@ -1,138 +1,39 @@
 # Installation and bootstrap
 
-**Current candidate:** [operator provisioning](operator-provisioning.md) is the authoritative dependency installation procedure for the reviewed ordinary NRG build route. The operator owns installation and maintenance; the agent only requests confirmed NRG builds using installed packages. The historical bootstrap below is not a request to reinstall existing lanes.
-
-> **Scope:** historical ordinary-install procedure. Do not rerun bootstrap or dependency installation on verified D2B staged lanes. The staged deployment uses pinned offline provisioning; see [architecture](architecture.md) and [operational deployment](operational-deployment.md).
-
-The ordinary installation of NRG AI Laboratory Assistant uses a **Git checkout**. Package version at the D2B baseline is 0.7.0; this is not the pinned offline staging procedure.  It is an
-agentic research supplement to the external NRG CFD package; it does not ship NRG.
-The ordinary build candidate can configure and compile the external checkout
-using operator-provisioned dependencies, under the approved build tools.
+This is the installation sequence for the ordinary laboratory. Native library commands live in [operator provisioning](operator-provisioning.md), not in this guide. Do not reinstall already verified environments merely to synchronize source or reproduce a milestone.
 
 ## Prerequisites
 
-Required for the Python laboratory layer:
-
-- Python 3.11 or newer;
-- Python `venv` and `pip` support.
-
-Required for the full Pi-based Laboratory Assistant:
-
-- Node.js 20 or newer;
-- Pi installed separately;
-- Git is strongly recommended for provenance.
-
-Required for actual CFD execution:
-
-- an independently cloned/built NRG installation;
-- a compatible `computing_module` executable;
-- the validated problem-specific package-interface executable;
-- the NRG `package_interface/task_setup` resources used by that interface.
-
-See `nrg-integration.md`.
+Git, Python 3.11+ with venv/pip, and for Pi use Node.js 20+ and a separately installed Pi. Native research also needs NRG source, CMake/build tools, compatible C/Fortran compilers, installed libraries and task_setup. The demonstrated configuration uses WSL2 Ubuntu, Python 3.12.3, Intel ifx 2026.2.0 and GCC 13.3.0; see the provisioning guide for the full versioned reference. Other platforms require their own verification.
 
 ## Recommended bootstrap
 
-From any freshly cloned repository location:
+For each new lane, independently clone LAB and NRG from approved GitHub revisions; keep the exact commits, not just branch names. For the admitted build route use `<lane>/LAB/.local/NRG`, `<lane>/LAB/.venv` and a sibling `<lane>/build`. Keep Science and Development independent. See [operational deployment](operational-deployment.md).
 
-```bash
-python3 scripts/bootstrap.py --dev
-```
-
-The script:
-
-1. locates this repository from its own file location rather than the current
-   shell directory;
-2. creates `.venv/` if needed;
-3. installs this checkout with `pip install -e .`;
-4. runs read-only repository/environment diagnostics.
-
-It does **not** install Pi, Node.js, a Fortran compiler, or NRG.  Missing NRG is
-therefore an external-integration warning during normal bootstrap rather than a
-bootstrap failure.
-
-To create the local configuration template during bootstrap:
+From the fresh LAB clone, after explicit package/network approval:
 
 ```bash
 python3 scripts/bootstrap.py --dev --init-local-config
 ```
 
-For an environment that already contains a suitable setuptools build backend
-and must not use PEP-517 build isolation:
-
-```bash
-python3 scripts/bootstrap.py --offline
-```
-
-For a conventional installation, bootstrap preserves existing local configuration; rerunning it may still change dependencies. Do not rerun it in a pinned environment without explicit review.  Existing `.venv/` and
-`config/laboratory.local.toml` are preserved.
+This provisions the LAB Python environment in editable mode, creates the local config if absent and runs diagnostics. It does not install Pi, compilers, NRG or native libraries. For approved offline provisioning, use the retained wheelhouse and the guide; `scripts/bootstrap.py --offline` disables PEP-517 build isolation, not a general guarantee of network isolation. Existing venvs must not be changed without review. Cantera/visualization are optional scientific dependencies, not prerequisites for a source-only installation.
 
 ## Configure NRG
 
-A convenient local arrangement is to clone NRG into the ignored directory:
-
-```text
-.local/NRG/
-```
-
-and build it there.  The committed configuration uses this layout as a portable
-convention, but no such directory is included in Git.
-
-If NRG lives elsewhere, create:
-
-```bash
-nrg-lab-config init-local
-```
-
-then set the NRG paths in `config/laboratory.local.toml`.
-
-Before scientific execution verify:
-
-```bash
-nrg-lab-config validate
-nrg-lab-doctor --require-nrg
-```
+The operator provisions native dependencies once and verifies compiler ABI and package exports. Create the lane-specific build profile from the [portable example](../config/nrg-build-profile.example.toml). The reviewed ordinary build tool compiles the approved source using those installed libraries; no automatic dependency fetching. Once built, select the exact runtime separately. [Configuration](configuration.md) explains both configurations, including the 0D-only profile. The ordinary route does not require the dormant supervisor/CURRENT machinery.
 
 ## Manual Python installation
 
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -e '.[dev]'
-python -m pytest -q
-```
+For a fresh ordinary environment only, the equivalent editable package installation is `python -m pip install -e '.[dev]'` in its verified venv after approved dependency provisioning. Use the actual `pyproject.toml` requirements and the reference provisioning procedure. Do not substitute system Python for a lane interpreter.
 
 ## Installed commands
 
-```text
-nrg-lab
-nrg-lab-config
-nrg-lab-doctor
-```
-
-Examples:
-
-```bash
-nrg-lab-config show
-nrg-lab-doctor
-nrg-lab-doctor --require-nrg
-nrg-lab lab-info
-```
-
-`nrg-lab` operations that depend on trusted NRG execution require the external
-NRG paths to validate successfully.
+`nrg-lab`, `nrg-lab-config`, `nrg-lab-doctor` are the editable-install entry points. Run `python -m pytest -q` with the verified lane interpreter for the default portable profile. Use `nrg-lab-doctor` and `nrg-lab-config validate --no-runtime` for source/configuration checks. Native readiness additionally requires verified executable hashes, compatible task_setup, dynamic linkage, `nrg_lab_info` and the actual required interface. A passing doctor is not native execution or science qualification.
 
 ## Windows 11 / WSL2
 
-A reproducible WSL2 Ubuntu deployment procedure — oneAPI runtime initialization,
-separate NRG computing-module/0D/1D builds, machine-local overlay, optional
-Cantera 3.2.0 reference environment and machine-level acceptance checks — is
-documented in [`wsl2-deployment.md`](wsl2-deployment.md).
+Use Linux filesystem paths rather than Windows-mounted build/run directories where practical. Initialize Intel runtime variables in the same shell that starts Pi. The [earlier manual WSL2 procedure](wsl2-deployment.md) is useful historical troubleshooting, not the current provisioning or agent build recipe.
 
 ## Pi
 
-Start Pi using this cloned repository as the project root.  The repository
-contains project-local `.pi/extensions/` and `.pi/skills/` resources.  The NRG
-extension prefers `<repository>/.venv/bin/python` (or the Windows venv
-equivalent) when bootstrap created it; `NRG_PYTHON` remains the explicit
-override.
+Continue to [getting started](getting-started.md) for the operator-owned build/runtime configuration switch and first scientific mission. Do not invoke historical commissioning extensions as ordinary tools.

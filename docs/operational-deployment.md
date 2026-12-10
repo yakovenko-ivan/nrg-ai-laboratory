@@ -1,54 +1,52 @@
-# Operational deployment — staged lanes and pending activation
+# Operational deployment — independent ordinary lanes
 
-**Current ordinary route:** the Development build capability is demonstrated; Science remains pending. [Development and release workflow](development-release-workflow.md) defines the GitHub candidate handoff and independent Science build, not a local binary transfer. [Operator provisioning](operator-provisioning.md) owns the shared installed prerequisites. The registry/CURRENT procedure below is the historical supervised design, not a prerequisite to the separately approved ordinary build candidate or an activation instruction. D3 stays suspended and G HOLD.
-
-> **Status update (D2B):** source publication and independent non-native staging are accepted. The initial lane roots exist as inert staging; registry, CURRENT, native readiness and live supervisor are not activated. Earlier proposed-layout language below describes the design and historical gates, not a request to repeat deployment. D3 activation is suspended; D4 historical closure does not grant further cleanup. See [current architecture](architecture.md) and [capability status](capabilities.md).
+This guide describes the demonstrated ordinary same-host layout, not activation of the separate supervised registry/CURRENT architecture. Installation is operator-controlled; [operator provisioning](operator-provisioning.md) owns the dependency procedure. [Development and release workflow](development-release-workflow.md) owns candidate publication and acceptance.
 
 ## Scope and evidence
 
-OC1–OC5 qualified bounded fixture orchestration through the promotion boundary, not unrestricted research or native CFD. Exact historical packages remain the replay authority. The accepted D2B source is published and staged; it is not itself a selected or approved Science release. The general supervised registry still requires separate qualification; the ordinary build path does not activate it. Existing native/fixture commissioning extensions remain quarantined. No claim is made that arbitrary local research missions are currently admitted.
+The December milestone was published to GitHub and independently built in Science. Science then selected its own binaries and ran a fresh 0D KSC25 experiment through ordinary tools. See [release record](release-v0.8.0.md). The earlier D2B inert staging status is historical; general supervised admission remains inactive.
 
 ## Established staging layout and intended ownership
 
-D2B established independent clones in new directories without relocating the old checkout with dirty NRG source and registered worktrees. Do not recreate them. Future changes require separate authorization. `~` means the actual operator's home, not a literal default from source. `nrg_control.deployment_layout.planned_roots` computes paths without creating them.
+Illustrative local arrangement (choose actual absolute roots and keep them private):
 
-| Root | Purpose |
-|---|---|
-| `~/nrg-lab-dev/LAB` | Editable LAB candidate clone; independent `.local/NRG`, `.venv`, local config |
-| `~/nrg-lab-science/LAB` | Accepted LAB clone; independent `.local/NRG`, `.venv`, local config |
-| `~/nrg-lab-{dev,science}/{runtime,state}` | Independent lane-owned runtime and state |
-| `~/nrg-lab-science/releases` | Existing release-store and selection machinery |
-| `~/nrg-lab-supervisor` | Staged policies and plan; intended future registry, grants and optional advisor state (not installed authority) |
-| `~/nrg-lab-evidence` | Staged evidence index; complete custody migration and off-host backup pending |
-| `~/projects/nrg-ai-laboratory` | Legacy protected source, evidence, worktrees and configuration; retain until D4 |
+```text
+<development>/
+  LAB/              independent Git checkout
+    .local/NRG/     independent upstream checkout
+    .venv/          independent Python environment
+  build/ runtime/ state/
+<science>/
+  LAB/              exact reviewed remote revision
+    .local/NRG/     independent pinned upstream checkout
+    .venv/          independent Python environment
+    campaigns/ runs/ agent_workspace/studies/
+  build/ runtime/ state/
+<operator-owned evidence and control roots>/
+```
 
-Use the existing `WorkspaceRegistry`, release manifests and adoption/rollback gates. A registry is generated only after exact LAB/NRG revisions, qualified NRG binary and policy digests are established. `registry_document` constructs the existing schema, but is not evidence that paths or binaries exist. Do not fill missing pins with placeholders. Verify actual Git common dirs (not linked worktrees), independently copied Python venv executables (`--copies`, pinned interpreter, prefix/import/version checks), distinct NRG checkouts, executable hashes and release store. Verify separate configurations, runtime locks and local policy. For a non-native installation use `staging_document` and `verify_staging`: their separate schema is not an admission registry and has no execution authority. The bootstrap must verify the exact offline dependency snapshot and interpreter separately; staging verification alone is not native qualification. Use `OfflineVenvFactory` with pinned interpreter and snapshot for the portable test environment; release adoption requires an explicit trusted provisioner (no default system Python). The initial Science LAB is a staged checkout only. In D3 the reviewed release store CURRENT record and its selected source/interpreter must be the sole execution authority; refuse a mismatch between it, the active Pi session and registry. The fixed staged LAB path is not a second runnable release. No fake binary pins. The trusted controller is operator-owned and outside both editable clones. Same-user WSL isolation is cooperative.
+The accepted build bridge specifically requires `LAB/.local/NRG`, `LAB/.venv`, and sibling `build/` under the invoking lane root. Other ordinary runtime paths are configurable. Verify separate Git common directories, Python prefixes, build/runtime roots and local configuration. Do not replace independent clones with linked worktrees or share mutable binary caches. A shared versioned `/opt` dependency installation is permissible; verify installed artifacts from each build. This is cooperative same-user separation, not a security sandbox.
+
+## Synchronization and runtime selection
+
+With the lane idle, verify its clean source and existing evidence. Fetch the exact reviewed commit from GitHub and verify its commit/tree, then select that revision explicitly. Keep the prior reference and local records. Never use an uncontrolled pull or copy Development files. Independently validate the Python environment and tests, configure the local build profile, request one confirmed build and inspect the receipt. Select its runtime separately using [configuration](configuration.md). Any local configuration or binary update is operator-owned. No automatic Git mutation, promotion or cleanup.
 
 ## Private identity configuration
 
-`nrg_control/control-identity.example.json` contains synthetic values only. The operator supplies a separate local JSON and exact SHA-256 at trusted startup, outside candidate trees. `configure_identity` uses the same bounded regular-file bytes for hash and parse, checks the schema and positive numeric IDs, pins one immutable identity per process and refuses missing configuration or rebinding. The SSH remote and HTTPS API endpoint derive from that repository. `GitHubReadClient.verify_repository` checks the numeric ID, full name, private status and default branch. The existing immutable PR head, exact manifest, review author and time-window checks remain. Configure `--identity-config` and `--identity-sha256` for remote Development start/recovery/commissioning and Science session CLI; credentials remain inherited FD inputs. Old exact commissioning launchers use their original retained code, not this new interface. There is no default live identity and no automatic remote execution grant. Legacy grant-only transport is separate and requires an explicit matching URL.
+Public source excludes local grants, credentials, actual host paths, private control identities and raw results. GitHub ordinary source synchronization is distinct from the dormant authenticated mission transport. Science needs read access to reviewed source; write/push authority belongs to the explicitly authorized Development publication operation. Same-user credentials do not constitute OS isolation.
 
 ## Advisor contract (D2A API, D3 integration)
 
-The trusted lead/controller builds a checkpoint from retained decisions and operation receipts, not from unverified model assertions. `AdvisorStore.save_checkpoint()` persists a strict `nrg-advisor-checkpoint/1` document. Fields cover mission/release/source IDs, time, case IDs, decisions, specialist findings, question, artifact hashes, first-fault hash, and bounded counters/timing/usage by role. Sanitization uses the existing home redaction and credential-pattern checks; fields are explicitly allowlisted, byte-capped, and never include raw trajectories or full private deliberation. Pattern checks alone cannot guarantee absence of sensitive content; publish only authorized summaries to the pinned private repository.
-
-`AdvisorSync.live()` uses the existing `GitTransport` plus private repository proof; use a dedicated checkout, not a receiver's active checkout. `flush()` publishes `observations/<checkpoint_id>.json` and independently reads back the exact bytes from a freshly synchronized remote Git commit. Local outbox survives an outage or conflicting remote record. `poll()` reads one regular bounded `advisories/<checkpoint_id>.json` from the exact fetched commit. Advice schema is `{schema, advisory_id, checkpoint_id, checkpoint_sha256, text, model, produced_at}`; the schema value is `nrg-advisor-advisory/1`. It must bind the exact observation. Extra execution, budget or verdict fields are rejected, not interpreted. The receipt always declares `authority: none`; `reconcile()` records accepted/rejected/deferred with the original advisory digest and a scientific rationale. Advice may suggest actions but never grants them. No module path invokes admission, release selection or a model. Repository ACL is not a distinct ChatGPT identity. The real authenticated GitHub adapter must be verified in D3; local Git doubles are not live qualification.
-
-The trusted CLI `python -m nrg_control.advisor_cli --root <owned-advisor-root>` exposes `record`, `exchange` and `reconcile`; exchange without explicit `--publish` or `--receive` never contacts GitHub. It is not a Pi tool or an approval interface. Trusted checkpoint hooks should be placed after durable scientific intent/result, specialist review and terminal decisions. Host service owns the API and credentials; Pi gets sanitized data-only receipts via the qualified tool layer. Enable publish and receive independently only after D3 qualification during an authorized supervised session; remote execution stays separately disabled by default. Keep checkpoint exchange bounded by the outer mission deadline, no daemon, no blocking dependency, no repeated model calls on network failure. An unreachable remote is local-only, not a scientific STOP. Local evidence corruption remains a real custody fault. Raw traces remain local, can be transferred by explicit evidence custody decision. Automatic hook registration and actual model/remote interaction are D3 acceptance gates, not claimed by D2A library tests.
+Optional advisor, typed remote exchange and specialist dispatch remain dormant. Their detailed historical contract and commissioning boundaries remain in the [previous deployment design](https://github.com/yakovenko-ivan/nrg-ai-laboratory/blob/4bd76adc3691bcc68b074626a7d944482325ed5c/docs/operational-deployment.md). Advice is data only and cannot grant authority.
 
 ## Dormant operational capabilities
 
-D2B staging is inert: no active registry, grants, CURRENT selection, Pi service or scheduled startup. Do not invoke the live advisor CLI, remote mission receivers, specialist dispatcher or native tools from these staged environments. D3 must close the deferred advisor provenance/privacy/freshness and specialist resource-enforcement gates before enabling the affected capabilities. The library APIs and historical fixture tests remain present, not proof of live qualification. The transport requires a dedicated clean checkout, matching effective fetch/push destination, synchronized branch and exact single-path publication with fresh remote-byte confirmation. Same-user cooperative checks do not isolate a malicious local process.
+No registry/CURRENT selection, D3 activation, generalized native admission or remote execution is implied. Do not load historical commissioning adapters into an ordinary session. G remains HOLD.
 
 ## Tests
 
-Default `python -m pytest` excludes explicitly historical modules via the test collection profile. Use `--historical-replay` for historical fixtures/read-only history, `--native-replay` for native/reference execution, `--live-model` for actual model RPC, and `--local-resources` for local resource discovery; select specific tests only with explicit separate authority. Mixed modules retain their portable unit tests; resource-dependent methods skip with explicit profile reasons. The historical tests require actual pinned input paths (`NRG_REPLAY_LAB`, `NRG_REPLAY_REFERENCE_PYTHON`, `NRG_REPLAY_NRG_BUILD` [bin/Release directory], or `OC5B_ORACLE_BASE` and `OC5B_PRIOR_EVIDENCE`). Exact original fixtures and live receipts remain in separate commissioning custody. Never supply invented historical fixtures to claim real qualification. The tests use a synthetic control identity, not live metadata. Test collection success is not a full suite PASS. The historical Development verifier still pins pytest 8.3.5; use the verified offline snapshot, not an installed newer pytest or a silent dependency change.
+Use the default portable suite with the verified lane interpreter; historical/native/live-model profiles are separately authorized. Build identity, runtime execution and science acceptance are separate checks. Retain logs and exact revisions. See [capabilities](capabilities.md).
 
-## Deployment and custody gates (D2A/D2B historical; D3/D4 open)
+## Deployment and custody gates
 
-1. D2A: review exact source-only consolidation above public feature base; reconcile public main's identical tree and additional merge history before push. Check the publication diff and all newly reachable history; retain private commissioning commits separately. Inspect all flagged secret-shaped test inputs, public upstream links and historical metadata. A scan is not a guarantee of safe publication. No public push in D2A.
-2. D2B: after separate operator approval, stage new independent roots, verify source and local config, create offline environments, retain old evidence; review release manifest and source history before publishing/adopting. Verify real Git metadata, venvs, tool policies, source pins, quiescence and rollback. No native release if build/evidence unqualified. Do not move or prune existing linked worktrees by filesystem deletion.
-3. D3: the rejected activation candidate is suspended. Extend only a demonstrated gap using existing qualified mechanisms; verify actual local admission, selected release and authority closure before activation. Optional advisor exchange is separately gated, not a prerequisite for useful local work. Native admission remains separately gated.
-4. D4: independent archive/readback of historical source, all unique refs/dirties, scientific outputs and STOPs. The previously missing Stage A profile-OFF archive was located at its actual study location and hash-matched during deployment preparation. Do not repeat that search. Incomplete historical repository inspection and independent off-host backup remain cleanup blockers. A local hash match is not an independent backup. Group disposable test clones by enclosing attempt, but classify no unique evidence as scratch. Record approved exact paths, size, owner, Git worktree handling and off-host custody before deletion. Never delete sole-copy evidence or use blanket reset/clean/prune.
-
-A release/advisor/fixture PASS is not a scientific verdict. G remains HOLD. No execution authority is conferred by this plan.
+Close every operation with exact source and evidence identities. Archive does not mean off-host backup. Keep failed attempts, original receipts and existing research data. The previous D4 cleanup scope does not authorize future deletion. Publication is not runtime adoption; runtime adoption is not a science grant.

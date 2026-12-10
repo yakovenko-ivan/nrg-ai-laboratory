@@ -1,6 +1,6 @@
 # Milestone: ordinary agent-operated NRG compilation
 
-**Development-complete (host/Pi-reported), 2026-12-09.** At demonstration, candidate consolidation/publication and independent Science acceptance were pending. Science acceptance remains a separate gate. This is a scoped evidence summary, not release notes for an accepted new version and not execution authority.
+**Development and Science build reproduction demonstrated, 2026-12-09.** This historical build record describes the development campaign. The later scoped scientific acceptance and release gates are in [v0.8.0 release record](release-v0.8.0.md).
 
 ## Motivation and capability
 
@@ -42,6 +42,6 @@ The first real preflight refused a valid executable-mode Git blob (`100755`); th
 
 The repeated review and repair cycles consumed much more researcher coordination time than the actual compilation; the development effort is not represented by the ten-second build duration. Full active operator time and token accounting are unavailable. For subsequent tasks, inspect real external interfaces before implementation, derive tests from independent contracts, and move promptly to a real scientific integration task.
 
-## Acceptance still required
+## Independent Science reproduction
 
-Publish the reviewed source-only candidate with documentation and configuration examples after authorization. Science fetches the exact commit from GitHub, independently configures its lane, builds NRG without copying Development binaries, records its own build/runtime evidence, and performs the fresh KSC25 SLATEC/QSS2/CVODE study with an independently generated Cantera reference. Scientific acceptance criteria are specified by that study, not inferred from a successful link. Stable merge/release is a separate approved step. G remains HOLD. See [operator provisioning](operator-provisioning.md) and [development and release workflow](development-release-workflow.md).
+Published candidate `76ec2e6dd9722f417ad3029c2270555a733b8788`; Science fetched merged commit `4bd76adc3691bcc68b074626a7d944482325ed5c` with identical file contents. Science built in a separate fresh root with the same pinned upstream NRG and independently checked dependencies; configuration 1.905 s, build 9.018 s, total 10.976 s (host reported). Both artifacts and clean post-check verified by the host. A separate runtime selection and fresh KSC25 study then demonstrated ordinary 0D operation. See the [release record](release-v0.8.0.md) for numerical audit and remaining custody limits. G HOLD; no CGNS write/readback or broader qualification.

@@ -1,12 +1,6 @@
 # Validation — v0.6.0 release candidate
 
-**December milestone:** [Development demonstration](nrg-build-milestone.md) must be reproduced independently in Science from the exact published candidate. Use its own build root, record its own source/configuration/executable identities, verify runtime readiness and then apply to a real scientific problem with separate approval. Do not substitute Development binaries or a mocked test for independent acceptance. See [release workflow](development-release-workflow.md).
-
-> **Historical validation record:** the numbers below concern v0.6.0 and earlier workflows. The later exact D2B portable source was accepted with 1063 passed and 3 expected optional skips; see [qualification history](capabilities.md). Native/live/historical profiles require separate authority.
-
-The v0.6 portability work was validated in two layers: automated repository
-regression tests and a real clean-install/real-NRG acceptance campaign driven
-through the Pi agent.
+> **Historical validation record.** The numbers and procedures below concern v0.6.0 and earlier workflows. Current v0.8.0 acceptance and final regression gates are in the [release record](release-v0.8.0.md). Do not rerun historical experiments merely for a new documentation release.
 
 ## Automated regression suite
 

@@ -1,6 +1,6 @@
 # Windows 11 / WSL2 deployment and validation
 
-**December build candidate:** use [operator provisioning](operator-provisioning.md) for the demonstrated installed CVODE/CGNS/HDF5 configuration and [release workflow](development-release-workflow.md) for independent Science reproduction. The older manual builds and historical numerical acceptance below retain their original scope.
+**Historical manual deployment reference:** use [operator provisioning](operator-provisioning.md) for the demonstrated installed CVODE/CGNS/HDF5 configuration and [release workflow](development-release-workflow.md) for the independently reproduced Science workflow. The older manual builds and historical numerical acceptance below retain their original scope.
 
 > **Scoped reference.** Retained design, procedure or release history; historical status and command examples do not qualify a current environment or authorize execution. See [documentation map](documentation-map.md) and [current capability status](capabilities.md).
 

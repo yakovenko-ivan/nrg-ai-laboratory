@@ -1,6 +1,6 @@
-# Ordinary Pi tool reference — D2B and build candidate
+# Ordinary Pi tool reference — v0.8.0
 
-D2B declarations retained from `.pi/extensions/nrg-laboratory/index.ts`, with the two ordinary build candidate declarations added below. This is a source inventory, not actual registration/readiness or a grant. Use actual registered schemas for arguments; do not assume every tool is available to a session. The historical `nrg_mission` and OC5 adapters are outside discovery. See [capabilities](capabilities.md) and [workflows](workflows.md).
+Source inventory of ordinary declarations including the demonstrated 0D build tools. Use actual registered schemas; source presence is not a grant. Commissioning adapters remain outside ordinary discovery. See [capabilities](capabilities.md) and [workflows](workflows.md).
 
 ## Ordinary campaign/discovery
 
